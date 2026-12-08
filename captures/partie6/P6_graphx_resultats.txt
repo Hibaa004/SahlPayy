@@ -1,0 +1,66 @@
+# GraphX (Scala) : spark-shell --name SahlPay-P6-GraphX --properties-file graphx.conf -i graphx_analysis.scala
+spark-shell terminé (code 0) en 230 s
+Sommets : 2690
++--------+-----+
+|    type|count|
++--------+-----+
+|  device| 1268|
+|merchant|  300|
+|  wallet| 1122|
++--------+-----+
+Graphe complet : 2690 sommets, 24447 arêtes
+  PAYS           17209
+  TRANSFERS_TO   5935
+  USES_DEVICE    1303
+  appareil D-SHARED01 : 25 comptes
+  appareil D-cb14a4 : 2 comptes
+  appareil D-971426 : 2 comptes
+  appareil D-57b3cc : 2 comptes
+  appareil D-2fba0f : 2 comptes
+[GraphX] sous-graphe TRANSFERS_TO     : 0.54 s
+Transferts : 1122 comptes, 5935 arêtes
+[GraphX] degrees (in/out/total)       : 2.16 s
+Top 10 inDegree (émetteurs distincts) :
++----+-------+---------------+----------------+-------------+
+|vid |id     |inDegree_graphx|outDegree_graphx|degree_graphx|
++----+-------+---------------+----------------+-------------+
+|1570|W-10002|113            |6               |119          |
+|1572|W-10004|108            |7               |115          |
+|1568|W-10000|94             |6               |100          |
+|1569|W-10001|90             |5               |95           |
+|1571|W-10003|87             |7               |94           |
+|2608|W-92000|40             |0               |40           |
+|2649|W-92100|40             |0               |40           |
+|1976|W-10408|15             |4               |19           |
+|2073|W-10505|15             |6               |21           |
+|2186|W-10618|13             |9               |22           |
++----+-------+---------------+----------------+-------------+
+only showing top 10 rows
+[GraphX] connectedComponents          : 5.18 s
+Distribution des tailles de composantes :
++------+--------------+
+|taille|nb_composantes|
++------+--------------+
+|  1000|             1|
+|    41|             2|
+|     3|             5|
+|     1|            25|
++------+--------------+
+[GraphX] pageRank (tol = 0.0001)      : 31.50 s
+Top 10 PageRank :
++-------+------------------+---------------+----------------+----------------+
+|id     |pagerank          |inDegree_graphx|outDegree_graphx|component_graphx|
++-------+------------------+---------------+----------------+----------------+
+|W-10004|19.242729654694177|108            |7               |1568            |
+|W-10002|18.570751980949936|113            |6               |1568            |
+|W-10000|16.264169434191462|94             |6               |1568            |
+|W-10003|14.979668952306856|87             |7               |1568            |
+|W-10001|14.784056936081052|90             |5               |1568            |
+|W-92000|5.716391817596556 |40             |0               |2608            |
+|W-92100|5.716391817596556 |40             |0               |2649            |
+|W-10181|4.045536598147468 |6              |5               |1568            |
+|W-10649|3.8415857143588568|10             |5               |1568            |
+|W-10634|3.75778238102187  |5              |7               |1568            |
++-------+------------------+---------------+----------------+----------------+
+only showing top 10 rows
+Écrit : s3a://lake/gold/graph/{vertex_ids, graphx_metrics, graphx_timings}/

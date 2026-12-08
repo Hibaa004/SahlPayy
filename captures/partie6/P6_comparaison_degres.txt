@@ -1,0 +1,23 @@
+# Comparaison GraphX vs GraphFrames sur le graphe des transferts : degrés, composantes, temps d'exécution
+Comptes comparés : 1122 | écarts inDegree : 0 | écarts outDegree : 0
++-------+--------+---------------+---------+----------------+---------------+----------------+
+|id     |inDegree|inDegree_graphx|outDegree|outDegree_graphx|pagerank_graphx|component_graphx|
++-------+--------+---------------+---------+----------------+---------------+----------------+
+|W-10000|94      |94             |6        |6               |16.264         |1568            |
+|W-10001|90      |90             |5        |5               |14.784         |1568            |
+|W-92000|40      |40             |0        |0               |5.716          |2608            |
+|W-92100|40      |40             |0        |0               |5.716          |2649            |
+|W-91002|1       |1              |1        |1               |1.088          |2593            |
+|W-91003|1       |1              |1        |1               |1.088          |2593            |
+|W-91001|1       |1              |1        |1               |1.088          |2593            |
++-------+--------+---------------+---------+----------------+---------------+----------------+
+
+Composantes GraphFrames découpées différemment par GraphX : 0
+
+                              outil                etape   secondes
+0               GraphX (Scala, RDD)  connectedComponents   5.182118
+1               GraphX (Scala, RDD)             pageRank  31.498783
+2               GraphX (Scala, RDD)          sous-graphe   0.544041
+3               GraphX (Scala, RDD)              degrees   2.159823
+0  GraphFrames (PySpark, DataFrame)              degrees   7.010000
+1  GraphFrames (PySpark, DataFrame)  connectedComponents  35.340000

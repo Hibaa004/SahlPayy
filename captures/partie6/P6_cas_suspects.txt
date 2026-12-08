@@ -1,0 +1,45 @@
+# Liste motivée des cas inhabituels (seuils explicites) et vérification contre les scénarios injectés par producer.py
++------------------+-----+
+|      anomaly_type|count|
++------------------+-----+
+|         collector|    2|
+|             cycle|    5|
+|isolated_component|    7|
+|     shared_device|    1|
++------------------+-----+
+
++------------------+----------------------------------+------+-----+-------------------------------------------------+
+|anomaly_type      |entity_id                         |valeur|seuil|motif                                            |
++------------------+----------------------------------+------+-----+-------------------------------------------------+
+|collector         |W-92000                           |40.0  |20.0 |40 émetteurs, montant moyen 49.59 MAD            |
+|collector         |W-92100                           |40.0  |20.0 |40 émetteurs, montant moyen 50.08 MAD            |
+|cycle             |W-91013->W-91014->W-91015->W-91013|129.0 |6.0  |cycle de 3 comptes, 129 transferts, 594443.56 MAD|
+|cycle             |W-91010->W-91011->W-91012->W-91010|127.0 |6.0  |cycle de 3 comptes, 127 transferts, 583653.82 MAD|
+|cycle             |W-91004->W-91005->W-91006->W-91004|126.0 |6.0  |cycle de 3 comptes, 126 transferts, 581128.18 MAD|
+|cycle             |W-91007->W-91008->W-91009->W-91007|122.0 |6.0  |cycle de 3 comptes, 122 transferts, 559411.63 MAD|
+|cycle             |W-91001->W-91002->W-91003->W-91001|115.0 |6.0  |cycle de 3 comptes, 115 transferts, 526434.67 MAD|
+|isolated_component|CC-131                            |41.0  |3.0  |composante isolée de 41 comptes                  |
+|isolated_component|CC-139                            |41.0  |3.0  |composante isolée de 41 comptes                  |
+|isolated_component|CC-17179869329                    |3.0   |3.0  |composante isolée de 3 comptes                   |
+|isolated_component|CC-42949673084                    |3.0   |3.0  |composante isolée de 3 comptes                   |
+|isolated_component|CC-17179869330                    |3.0   |3.0  |composante isolée de 3 comptes                   |
+|isolated_component|CC-128                            |3.0   |3.0  |composante isolée de 3 comptes                   |
+|isolated_component|CC-130                            |3.0   |3.0  |composante isolée de 3 comptes                   |
+|shared_device     |D-SHARED01                        |25.0  |5.0  |appareil utilisé par 25 comptes                  |
++------------------+----------------------------------+------+-----+-------------------------------------------------+
+
+                    règle  détectés  attendus  VP   FP  FN  précision  rappel  \
+0           shared_device         1         1   1    0   0      1.000     1.0   
+1               collector         2         2   2    0   0      1.000     1.0   
+2  collector (degré seul)         7         2   2    5   0      0.286     1.0   
+3                   cycle        15        15  15    0   0      1.000     1.0   
+4   cycle (tout triangle)       188        15  15  173   0      0.080     1.0   
+5      isolated_component        97        97  97    0   0      1.000     1.0   
+
+                                         exemples FP  
+0                                                 []  
+1                                                 []  
+2      [W-10000, W-10001, W-10002, W-10003, W-10004]  
+3                                                 []  
+4  [W-10000, W-10002, W-10003, W-10004, W-10007, ...  
+5                                                 []  

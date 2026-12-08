@@ -1,0 +1,20 @@
+PS C:\sahlpay> docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --list
+sahlpay-silver
+
+PS C:\sahlpay> docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group sahlpay-silver
+
+Consumer group 'sahlpay-silver' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+sahlpay-silver  transactions    0          24711           24865           154             -               -               -
+sahlpay-silver  transactions    1          24561           24714           153             -               -               -
+sahlpay-silver  transactions    2          25296           25494           198             -               -               -
+
+PS C:\sahlpay> docker exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:9092 --topic transactions
+transactions:0:24886
+transactions:1:24730
+transactions:2:25508
+
+# Dernier fichier checkpoints/silver/offsets (même instant) :
+offsets/52
+{"transactions":{"2":25296,"1":24561,"0":24711}}

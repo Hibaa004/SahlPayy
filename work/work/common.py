@@ -11,9 +11,17 @@ GRAPHFRAMES = "graphframes:graphframes:0.8.3-spark3.5-s_2.12"
 LAKE = "s3a://lake"
 
 
-def get_spark(app_name, graphframes=False):
+def get_spark(app_name, graphframes=False, cores_max=None, show_progress=False):
+    """cores_max : limite les cœurs réservés par l'application (spark.cores.max).
+    Sans limite, une application prend les 4 cœurs du cluster et toute autre reste
+    WAITING. Utilisé en partie 5 (pipeline streaming + notebook de contrôle en parallèle)."""
     pkgs = BASE_PKGS + ([GRAPHFRAMES] if graphframes else [])
-    b = (SparkSession.builder.appName(app_name)
+    b = SparkSession.builder.appName(app_name)
+    if cores_max:
+        b = b.config("spark.cores.max", str(cores_max))
+    if not show_progress:   # pas de barre [Stage x] au milieu des sorties console / notebook
+        b = b.config("spark.ui.showConsoleProgress", "false")
+    b = (b
          .master("spark://spark-master:7077")
          .config("spark.driver.host", "jupyter")
          .config("spark.driver.bindAddress", "0.0.0.0")

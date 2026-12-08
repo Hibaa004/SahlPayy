@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>SahlPay : rapport du jalon 2 (parties 4 à 6)</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  :root { --accent: #1f4e8c; --muted: #555; --rule: #c9d3e0; --code-bg: #f4f6f9; }
+  * { box-sizing: border-box; }
+  body { font-family: "Cambria", "Georgia", serif; font-size: 9.7pt; line-height: 1.3; color: #1a1a1a; margin: 0; }
+  h1, h2, h3 { font-family: "Calibri", "Segoe UI", sans-serif; color: var(--accent); }
+  h2 { font-size: 13.5pt; margin: 8px 0 5px; padding-bottom: 3px; border-bottom: 1.5px solid var(--accent); }
+  h3 { font-size: 10.6pt; margin: 8px 0 3px; }
+  p { margin: 4px 0 6px; text-align: justify; }
+  ul { margin: 3px 0 6px; padding-left: 18px; }
+  li { margin: 1.5px 0; }
+  code, pre { font-family: "Consolas", "Cascadia Mono", monospace; font-size: 8.4pt; }
+  code { background: var(--code-bg); padding: 0 2px; border-radius: 2px; }
+  pre { background: var(--code-bg); border-left: 3px solid var(--rule); padding: 5px 8px; margin: 5px 0 7px; white-space: pre-wrap; line-height: 1.28; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 9.2pt; }
+  th, td { border: 1px solid var(--rule); padding: 2.5px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8eef6; font-family: "Calibri", "Segoe UI", sans-serif; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  figure { margin: 6px 0 8px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid var(--rule); }
+  figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 2px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; }
+  .row > * { flex: 1; min-width: 0; }
+  .note { border-left: 3px solid #d9a400; background: #fff8e1; padding: 4px 8px; margin: 6px 0; font-size: 9.5pt; }
+  .page { break-after: page; }
+  .small { font-size: 9pt; }
+  figure img { max-height: var(--mh, 95mm); width: auto; }
+  h2 { break-after: avoid; } h3 { break-after: avoid; }
+
+  /* Page de garde */
+  .cover { height: 268mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; padding: 6mm 0; }
+  .cover .school { font-family: "Calibri", "Segoe UI", sans-serif; font-size: 11.5pt; color: var(--muted); letter-spacing: .5px; }
+  .cover h1 { font-size: 22pt; margin: 0 0 8px; }
+  .cover .subtitle { font-size: 13pt; color: #333; margin: 0 auto; max-width: 150mm; }
+  .cover .milestone { display: inline-block; margin-top: 16px; padding: 5px 14px; border: 1.5px solid var(--accent); color: var(--accent);
+                      font-family: "Calibri", "Segoe UI", sans-serif; font-size: 11.5pt; border-radius: 3px; }
+  .cover .people { display: flex; justify-content: space-around; font-size: 11pt; text-align: left; }
+  .cover .people b { font-family: "Calibri", "Segoe UI", sans-serif; color: var(--accent); display: block; margin-bottom: 4px; }
+  .cover .chain { font-family: "Consolas", monospace; font-size: 9pt; color: var(--muted); }
+  .toc { text-align: left; margin: 0 auto; width: 120mm; font-size: 10.5pt; }
+  .toc div { display: flex; justify-content: space-between; border-bottom: 1px dotted #aaa; padding: 2px 0; }
+</style>
+</head>
+<body>
+<!-- ============================== PAGE DE GARDE ============================== -->
+<section class="cover page">
+  <div>
+    <div class="school">EMSI · 5ᵉ année · Écosystème Big Data 2 · Année universitaire 2026–2027</div>
+  </div>
+  <div>
+    <h1>SahlPay.ma : plateforme Big Data pour un portefeuille mobile</h1>
+    <p class="subtitle" style="text-align:center">Suivi des paiements en temps réel et détection de fraude avec Apache Spark, Kafka, GraphX et GraphFrames</p>
+    <div class="milestone">Rapport du jalon 2 : parties 4, 5 et 6 (streaming, Delta Lake, graphes)</div>
+    <p class="chain" style="text-align:center;margin-top:18px">producer.py → Kafka (3 partitions) → Structured Streaming → MinIO s3a://lake (Bronze → Silver → Gold Delta) → GraphFrames / GraphX</p>
+  </div>
+  <div class="toc">
+    <div><span>4. Structured Streaming depuis Kafka</span><span>p. 2</span></div>
+    <div><span>5. Pipeline de production Spark–Kafka</span><span>p. 4</span></div>
+    <div><span>6. Analyse de graphes avec GraphFrames et GraphX</span><span>p. 6</span></div>
+    <div><span>7. Versions, lancement et limites</span><span>p. 10</span></div>
+  </div>
+  <div class="people">
+    <div><b>Réalisé par</b>Hiba KAAOUACH<br>Oumaima BOUMAZOUED</div>
+    <div><b>Encadré par</b>Dr. Mohammed SALIHOUN</div>
+    <div><b>Date de rendu</b>20 décembre 2026</div>
+  </div>
+</section>
+
+<!-- ============================== PARTIE 4 ============================== -->
+<section>
+<h2>4. Structured Streaming depuis Kafka</h2>
+<p>Le producteur tourne en continu (<code>producer.py --mode kafka --rate 20</code>, 20 événements/s). Le script <code>partie4.py</code> lit le topic <code>transactions</code> avec <code>spark.readStream.format("kafka")</code> (<code>startingOffsets=latest</code>, <code>maxOffsetsPerTrigger=1000</code>). Il convertit <code>value</code> en colonnes typées avec <code>from_json</code> et le <b>schéma explicite de la partie 3</b>, puis ajoute <code>kafka_ts</code> (horodatage d'arrivée dans Kafka) et <code>retard_s = kafka_ts − event_time</code>. Cinq requêtes partagent la même source :</p>
+<table class="small">
+<tr><th>Requête</th><th>Transformation</th><th>Sink / mode</th><th>Trigger</th></tr>
+<tr><td><code>raw_console</code></td><td>flux parsé (Q3)</td><td>console, <b>append</b></td><td>10 s</td></tr>
+<tr><td><code>bronze_raw</code></td><td>JSON brut tel que lu dans Kafka + métadonnées (Q4)</td><td>fichiers JSON <code>lake/bronze/transactions_raw/</code>, append, checkpoint <code>checkpoints/bronze_raw/</code></td><td>30 s</td></tr>
+<tr><td><code>city_status</code></td><td><code>groupBy(city, status).count()</code> (Q5)</td><td>console, <b>complete</b></td><td>10 s</td></tr>
+<tr><td><code>watermark_demo</code></td><td><code>withWatermark("event_time","10 minutes")</code> + fenêtres de 5 min (Q6)</td><td>console, <b>update</b></td><td>10 s</td></tr>
+<tr><td><code>late_events</code></td><td>événements arrivés avec plus de 10 min de retard</td><td>console, append</td><td>10 s</td></tr>
+</table>
+<p>Un <code>StreamingQueryListener</code> écrit à chaque micro-batch la valeur du watermark et le nombre de lignes écartées (<code>numRowsDroppedByWatermark</code>) dans <code>logs/partie4_watermark.log</code>. Le script tourne dans un terminal (<code>docker exec -it … python3 partie4.py</code>), car le sink console écrit sur la sortie standard du driver.</p>
+
+<div class="row">
+<figure style="flex:1.45"><img src="img/p4_console.png" style="--mh:62mm"><figcaption>Figure 1. Sink console <code>raw_console</code> : micro-batches successifs 5 et 6, offsets Kafka croissants (820…, 883…).</figcaption></figure>
+<figure style="flex:1"><img src="img/p4_city.png" style="--mh:62mm"><figcaption>Figure 2. <code>city_status</code> en mode <i>complete</i> : la table de résultat entière est réémise à chaque batch (extrait).</figcaption></figure>
+</div>
+
+<h3>4.1 Modèle source → transformation → sink : la table infinie</h3>
+<p>Structured Streaming traite un flux comme une <b>table d'entrée non bornée</b> : chaque enregistrement Kafka est une nouvelle ligne ajoutée à la fin. La requête s'écrit comme une requête batch sur cette table (même API DataFrame, même optimiseur Catalyst). À chaque déclenchement, le moteur l'exécute <b>de façon incrémentale</b> : il ne lit que les nouveaux offsets, met à jour l'état des agrégations (state store) et produit la <b>table de résultat</b>. Le sink reçoit alors, selon le mode de sortie, tout ou partie de cette table. La <b>source</b> est Kafka, la <b>transformation</b> est la chaîne <code>from_json → filter → groupBy/window</code>, et les <b>sinks</b> sont la console, les fichiers JSON (Bronze), puis Parquet et Delta (partie 5).</p>
+
+<h3>4.2 Micro-batch ou traitement continu</h3>
+<ul>
+  <li><b>Micro-batch</b> (<code>trigger(processingTime="10 seconds")</code>, mode utilisé partout) : toutes les 10 s, le driver fixe la plage d'offsets à lire, l'écrit dans le journal <code>offsets/N</code> du checkpoint, puis lance un petit job Spark. La latence vaut au minimum l'intervalle du trigger plus la durée du batch (de l'ordre de la seconde). En contrepartie, toutes les opérations sont permises (agrégations, fenêtres, watermark, jointures, dédoublonnage) avec une garantie <b>exactly-once</b>.</li>
+  <li><b>Continu</b> (<code>trigger(continuous="1 second")</code>, expérimental) : des tâches de longue durée lisent et écrivent sans attendre la fin d'un batch. La latence descend à environ 1 ms et l'argument ne fixe que la fréquence des checkpoints. Mais seules les opérations ligne à ligne sont supportées (<code>select</code>, <code>filter</code>, <code>map</code> : ni agrégation, ni fenêtre, ni watermark), et la garantie tombe à <b>at-least-once</b>. Ce mode est inutilisable pour nos indicateurs fenêtrés.</li>
+</ul>
+
+<h3>4.3 Les trois modes de sortie</h3>
+<table class="small">
+<tr><th>Mode</th><th>Ce qui est envoyé au sink à chaque batch</th><th>Usage dans le projet</th></tr>
+<tr><td><b>append</b></td><td>Uniquement les nouvelles lignes, qui ne changeront plus. Pour une agrégation, il faut un watermark : une fenêtre n'est émise qu'une fois close.</td><td><code>raw_console</code>, <code>bronze_raw</code>, Silver, sessions Gold</td></tr>
+<tr><td><b>update</b></td><td>Les lignes de la table de résultat <b>modifiées</b> pendant ce batch.</td><td><code>watermark_demo</code>, fenêtres Gold tumbling et sliding (via MERGE)</td></tr>
+<tr><td><b>complete</b></td><td>La table de résultat <b>entière</b>. Réservé aux agrégations ; l'état n'est jamais purgé.</td><td><code>city_status</code> (Figure 2)</td></tr>
+</table>
+</section>
+
+<section>
+<h3>4.4 Couche Bronze</h3>
+<figure><img src="../captures/partie4/P4_bronze_mc_ls.png" style="--mh:34mm"><figcaption>Figure 3. <code>mc ls</code> de <code>lake/bronze/transactions_raw/</code> : un fichier JSON par micro-batch, et le journal <code>_spark_metadata</code> du file sink.</figcaption></figure>
+
+<h3>4.5 Watermark de 10 minutes : sort d'un événement arrivé avec 15 minutes de retard</h3>
+<p>Le watermark vaut <code>max(event_time vu) − 10 min</code>. Il est recalculé à la fin de chaque batch et ne recule jamais. Pour une agrégation fenêtrée, la règle est la suivante : <b>une fenêtre est finalisée, et son état purgé, dès que sa fin est ≤ watermark</b>. Un événement qui tombe dans une fenêtre déjà finalisée est ignoré et compté dans <code>numRowsDroppedByWatermark</code>. Extrait de nos journaux :</p>
+<pre>late_events  Batch 1 : TX-00000735 | Marrakech | event_time 09:40:58 | kafka_ts 09:54:29.764 | retard_s 811
+[WATERMARK] batch=1 … max_event_time=09:54:30 watermark=09:44:20 lignes_ecartees_par_watermark=0
+             → fenêtre [09:40, 09:45) : fin 09:45:00 &gt; watermark 09:44:20 → encore ouverte, événement ACCEPTÉ
+
+late_events  Batch 7 : TX-00001085 | Meknes    | event_time 09:40:28 | arrivé 09:55:23 | retard_s 895 (≈15 min)
+[WATERMARK] batch=7 … max_event_time=09:55:29 watermark=09:45:19 lignes_ecartees_par_watermark=2
+             → fenêtre [09:40, 09:45) : fin 09:45:00 ≤ watermark 09:45:19 → déjà finalisée, événement ÉCARTÉ</pre>
+<p>Un événement en retard de 15 minutes arrive quand le watermark vaut déjà environ « maintenant − 10 min ». Comme <code>event_time + 5 min</code> (fin de sa fenêtre) ≤ <code>maintenant − 10 min</code>, il est <b>toujours écarté</b> des agrégations fenêtrées : il ne modifie plus le compteur de sa fenêtre et n'est pas conservé dans l'état. En revanche, il n'est pas perdu pour les requêtes sans état : <code>raw_console</code>, <code>late_events</code> et la couche Bronze l'enregistrent tel quel (pour un filtre simple, le watermark n'a aucun effet). Le watermark fixe donc le <b>compromis complétude / mémoire</b> : 10 min couvrent la grande majorité des retards (environ 5 % d'événements retardés, jusqu'à 15 min) et bornent la taille de l'état (29–30 fenêtres actives en régime établi, colonne <code>etat</code> du journal).</p>
+<div class="row">
+<figure style="flex:1"><img src="../captures/partie4/P4_watermark_demo_update.png" style="--mh:62mm"><figcaption>Figure 4. <code>watermark_demo</code> en mode <i>update</i> : seules les fenêtres modifiées sont réémises.</figcaption></figure>
+<figure style="flex:1.5"><img src="img/p4_wm_stats.png" style="--mh:52mm"><figcaption>Figure 5. Spark UI, onglet Structured Streaming, requête <code>watermark_demo</code> : débit en entrée et en traitement, <i>Global Watermark Gap</i> stable à 600 s (= 10 min).</figcaption></figure>
+</div>
+</section>
+
+<!-- ============================== PARTIE 5 ============================== -->
+<section>
+<h2>5. Pipeline de production Spark–Kafka</h2>
+<figure>
+<svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, sans-serif" font-size="10">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e8c"/></marker></defs>
+  <rect x="5" y="50" width="78" height="46" rx="4" fill="#f4f6f9" stroke="#888"/><text x="44" y="69" text-anchor="middle" font-weight="bold">Kafka</text><text x="44" y="84" text-anchor="middle">transactions ×3</text>
+  <rect x="115" y="40" width="150" height="66" rx="4" fill="#e8eef6" stroke="#1f4e8c"/><text x="190" y="56" text-anchor="middle" font-weight="bold" fill="#1f4e8c">clean()</text>
+  <text x="190" y="71" text-anchor="middle">from_json, filtre des nulls</text><text x="190" y="84" text-anchor="middle">withWatermark(10 min)</text><text x="190" y="97" text-anchor="middle">dropDuplicatesWithinWatermark</text>
+  <rect x="295" y="5" width="150" height="56" rx="4" fill="#fff" stroke="#1f4e8c"/><text x="370" y="21" text-anchor="middle" font-weight="bold" fill="#1f4e8c">Silver (Parquet)</text>
+  <text x="370" y="35" text-anchor="middle">jointure broadcast merchants</text><text x="370" y="48" text-anchor="middle">+ amount_band · city/date</text>
+  <rect x="295" y="80" width="150" height="66" rx="4" fill="#fff" stroke="#1f4e8c"/><text x="370" y="96" text-anchor="middle" font-weight="bold" fill="#1f4e8c">Fenêtrage (Gold)</text>
+  <text x="370" y="110" text-anchor="middle">tumbling 10 min · sliding 10/5</text><text x="370" y="123" text-anchor="middle">session_window 5 min</text><text x="370" y="136" text-anchor="middle">foreachBatch → MERGE Delta</text>
+  <rect x="480" y="5" width="210" height="56" rx="4" fill="#f4f6f9" stroke="#888"/><text x="585" y="22" text-anchor="middle" font-weight="bold">silver/transactions_clean/</text><text x="585" y="37" text-anchor="middle">checkpoints/silver/ · trigger 30 s</text><text x="585" y="51" text-anchor="middle">listener → groupe Kafka sahlpay-silver</text>
+  <rect x="480" y="80" width="210" height="66" rx="4" fill="#f4f6f9" stroke="#888"/><text x="585" y="97" text-anchor="middle" font-weight="bold">gold/kpi_city_10min/ (Delta)</text><text x="585" y="111" text-anchor="middle">gold/rejection_rate_sliding/ (Delta)</text><text x="585" y="125" text-anchor="middle">gold/device_sessions/ (Delta, append)</text><text x="585" y="139" text-anchor="middle">un checkpoint par requête · trigger 1 min</text>
+  <line x1="83" y1="73" x2="113" y2="73" stroke="#1f4e8c" marker-end="url(#b)"/>
+  <path d="M265,62 L293,36" stroke="#1f4e8c" fill="none" marker-end="url(#b)"/><path d="M265,86 L293,110" stroke="#1f4e8c" fill="none" marker-end="url(#b)"/>
+  <line x1="445" y1="33" x2="478" y2="33" stroke="#888" marker-end="url(#b)"/><line x1="445" y1="113" x2="478" y2="113" stroke="#888" marker-end="url(#b)"/>
+</svg>
+<figcaption>Figure 6. <code>partie5.py</code> : 4 requêtes (Silver et 3 Gold) lisent Kafka dans la même application (3 cœurs) ; chacune a son propre checkpoint.</figcaption>
+</figure>
+
+<h3>5.1 Nettoyage, dédoublonnage et enrichissement (Q1–Q3)</h3>
+<p>Le producteur injecte environ 2 % de doublons (même <code>tx_id</code>, même <code>status</code>). <code>dropDuplicates(["tx_id","status"])</code> seul garderait en mémoire toutes les clés vues depuis le démarrage. Combiné au watermark de 10 min, l'état est purgé au fil du temps. Nous utilisons <code>dropDuplicatesWithinWatermark</code> (Spark ≥ 3.5) : un doublon arrivant moins de 10 min après l'original est éliminé, sans que <code>event_time</code> fasse partie de la clé. Une transaction a plusieurs lignes, une par changement d'état (INITIATED → AUTHORIZED → COMPLETED/REJECTED), et chacune est conservée. L'enrichissement est une <b>jointure stream-static</b> (<code>left</code>, <code>broadcast(merchants)</code> : 300 lignes) qui ajoute <code>merchant_name</code>, <code>merchant_category</code> et les coordonnées. La colonne <code>amount_band</code> est calculée par <code>when/otherwise</code> (et non par une UDF, voir partie 3). Le sink Silver écrit du Parquet partitionné par <code>city</code> et <code>date</code>.</p>
+<pre>Lignes Silver : 75 993 | couples (tx_id, status) en double : 0       (relu à 11:06 ; 86 498 lignes et 0 doublon à 11:12)
+amount_band : standard 61 979 · micro 11 204 · eleve 2 810       merchant_category (P2M) : epicerie 11 231, carburant 9 897, …
+10 partitions city=…/date=2026-12-08 : Casablanca 22 003, Rabat 11 498, Tanger 10 231, Marrakech 7 763, Fes 7 128, …</pre>
+
+<h3>5.2 Fenêtrage et couche Gold en Delta Lake (Q4–Q5)</h3>
+<ul>
+  <li><b>Tumbling 10 min</b> par ville : <code>nb_transactions</code> (statuts finaux COMPLETED + REJECTED, pour ne pas compter 3 fois une même transaction), <code>nb_completed</code>, <code>nb_rejected</code>, <code>montant_total_mad</code> (montant des COMPLETED).</li>
+  <li><b>Sliding 10 min / 5 min</b> : <code>taux_rejet = REJECTED / (COMPLETED + REJECTED)</code>. Chaque événement appartient à 2 fenêtres. Résultat observé : 12 à 21 % selon la ville.</li>
+  <li><b>Session</b> (<code>session_window("event_time","5 minutes")</code> par <code>device_id</code>) : durée, nombre de transactions et nombre de comptes distincts par session. En mode append, une session n'est écrite qu'une fois close (5 min d'inactivité dépassées par le watermark). Résultat : 4 207 sessions closes, de 706 s en moyenne, avec 4,26 transactions par session.</li>
+</ul>
+<p>Les fenêtres tumbling et sliding sont en mode <b>update</b> : une même fenêtre est corrigée à chaque batch tant que le watermark ne l'a pas fermée. Un simple <i>append</i> Delta créerait donc des doublons. Chaque batch est écrit par <code>foreachBatch</code> avec un <code>MERGE INTO … ON (window_start, window_end, city) WHEN MATCHED UPDATE … WHEN NOT MATCHED INSERT</code>. C'est une <b>upsert idempotente</b> : rejouer un batch produit le même état de la table.</p>
+<div class="row">
+<figure style="flex:1"><img src="../captures/partie5/P5_gold_kpi_city_10min.png" style="--mh:48mm"><figcaption>Figure 7. Table Delta Gold relue <b>en batch</b> : 98 lignes (fenêtre × ville).</figcaption></figure>
+<figure style="flex:1"><img src="../captures/partie5/P5_describe_history.png" style="--mh:48mm"><figcaption>Figure 8. <code>DESCRIBE HISTORY</code> : un MERGE par batch (36 versions). Toutes les 10 min, 10 lignes insérées (nouvelle fenêtre × 10 villes), sinon des mises à jour.</figcaption></figure>
+</div>
+<p class="small">L'historique montre aussi un trou de 10:20 à 10:49 : l'ordinateur hôte s'est mis en veille. À la reprise, le pipeline a rattrapé le retard par batchs de 3 000 lignes au plus (<code>maxOffsetsPerTrigger</code>), sans perte : c'est une démonstration non prévue de la reprise sur checkpoint.</p>
+</section>
+
+<section>
+<h3>5.3 Offsets, checkpoint et reprise après arrêt (Q6)</h3>
+<p><b>Protocole.</b> Nous avons pris un instantané (<code>partie5_reprise.py</code>), puis arrêté le pipeline par Ctrl+C. Nous l'arrêtons proprement : chaque requête termine son micro-batch avant <code>stop()</code>. Le producteur a continué pendant 2 min, nous avons pris un second instantané, puis relancé <code>partie5.py</code> sans rien modifier, et pris un troisième instantané.</p>
+<pre>===== 2. PIPELINE ARRÊTÉ depuis 2 min (le producteur continue) =====
+Silver transactions_clean : 25810 lignes | doublons (tx_id, status) : 0
+checkpoints/silver/offsets : batches 0..32 | commits : ..32       Contenu de offsets/32 : {"0": 9047, "1": 8488, "2": 9051}
+partition | checkpoint | fin log Kafka |   lag            ← ≈ 1 000 messages par partition accumulés pendant l'arrêt
+        0 |       9047 |         10038 |   991
+PS C:\sahlpay&gt; python3 partie5.py   # relance
+[10:19:39] silver batch=33 lignes=2999 … offsets={'transactions': {'2': 10065, '1': 9469, '0': 10051}}
+===== 3. APRÈS redémarrage =====
+Silver transactions_clean : 32126 lignes | doublons (tx_id, status) : 0     offsets/36 : lag 179 / 188 / 187</pre>
+<p><b>Lecture.</b> Au redémarrage, Spark relit le dernier fichier <code>offsets/32</code>, constate que <code>commits/32</code> existe (le batch 32 est terminé) et crée le batch <b>33</b>. Ce batch commence <b>exactement</b> à 9047 / 8488 / 9051, là où s'arrêtait le 32 : aucun message n'est perdu ni relu. Le premier batch lit 2 999 messages (plafond <code>maxOffsetsPerTrigger</code>), puis le lag revient au niveau normal en 3 batchs. Le nombre de lignes Silver passe de 25 810 à 32 126 avec <b>0 doublon</b> sur (tx_id, status) avant comme après. Nous avons refait le même contrôle après la veille de l'ordinateur (86 498 lignes, 0 doublon).</p>
+<div class="row">
+<figure style="flex:1.5"><img src="../captures/partie5/P5_checkpoint_offsets.png" style="--mh:40mm"><figcaption>Figure 9. Contenu du checkpoint : <code>offsets/32</code> (dernier batch avant l'arrêt), <code>offsets/33</code> (premier batch après) et <code>commits/33</code>.</figcaption></figure>
+</div>
+<p><b>Comparaison avec <code>kafka-consumer-groups.sh</code>.</b> Structured Streaming <b>ne commite pas</b> ses offsets dans Kafka. Il affecte lui-même les partitions (<code>assign</code>, sans protocole de groupe) et la source de vérité est le checkpoint. Les groupes techniques <code>sahlpay-…</code> créés par Spark n'apparaissent donc même pas dans <code>--list</code>. Pour pouvoir comparer, le listener de <code>partie5.py</code> recopie après chaque batch Silver les offsets du checkpoint dans le groupe <code>sahlpay-silver</code> (<code>KafkaConsumer.commit</code>). <code>CURRENT-OFFSET</code> 24711 / 24561 / 25296 est bien égal au contenu de <code>offsets/52</code>, et <code>LAG</code> = fin du log − checkpoint. Pendant l'arrêt, ce groupe affichait 9047 / 8488 / 9051 avec un lag qui augmentait (jusqu'à 1 284), puis ce lag a été résorbé après la relance.</p>
+<figure style="width:80%;margin:6px auto"><img src="../captures/partie5/P5_kafka_consumer_groups.png" style="--mh:36mm"><figcaption>Figure 10. <code>kafka-consumer-groups.sh --describe --group sahlpay-silver</code>, comparé au dernier fichier <code>checkpoints/silver/offsets/52</code>.</figcaption></figure>
+
+<h3>5.4 Comment le pipeline garantit l'exactly-once (Q7)</h3>
+<ol style="margin:3px 0 6px;padding-left:18px">
+  <li><b>Source rejouable</b> : Kafka conserve les messages et permet de relire une plage d'offsets <code>[début, fin)</code> donnée.</li>
+  <li><b>Checkpoint et journal d'écriture anticipée</b> : <i>avant</i> de traiter le batch N, le driver écrit sa plage d'offsets dans <code>offsets/N</code>. <i>Après</i> l'écriture du sink, il écrit <code>commits/N</code>. L'état des agrégations est sauvegardé (<code>state/</code>) avec la même version N. Après une panne, un batch présent dans <code>offsets</code> mais absent de <code>commits</code> est <b>rejoué avec exactement la même plage</b>, donc il produit le même résultat.</li>
+  <li><b>Sink idempotent ou transactionnel</b> : le file sink Parquet ne rend visibles que les fichiers listés dans <code>_spark_metadata/N</code>, écrit atomiquement. Un batch rejoué ne double donc pas les données, et les lecteurs ignorent les fichiers orphelins. Côté Delta, chaque <code>MERGE</code> est une transaction atomique du <code>_delta_log</code>, et un MERGE rejoué sur la même clé réécrit les mêmes valeurs.</li>
+</ol>
+<p><b>Le sink console ne l'offre pas</b> : il affiche les lignes sans protocole de commit et ne garde aucune trace de ce qui a été affiché. Si un batch est rejoué après une panne, ses lignes sont affichées une seconde fois. Rien n'est durable, et rien ne permet de distinguer un résultat définitif d'un résultat partiel. Au mieux, il est <i>at-least-once</i> : il convient au débogage, pas à la production.</p>
+
+<h3>5.5 Débit et latence mesurés</h3>
+<pre>               batches  lignes  debit_moyen  duree_moy_ms     (listener → logs/partie5_progress.log, run 2)
+silver              74   87012        274.3       27675.1
+gold_tumbling       37   84693        112.5       68791.4
+gold_sessions       38   87012        168.4       59734.6
+latence_ingestion_s (processing_ts − kafka_ts) : médiane 96 s, p95 288 s
+retard_metier_s     (kafka_ts − event_time)    : médiane  0 s, p95 1443 s</pre>
+<p>En régime établi (20 événements/s), un batch Silver traite environ 600 lignes en 3 s. La latence est alors dominée par l'intervalle du trigger (30 s Silver, 1 min Gold). Les quantiles ci-dessus sont élevés parce qu'ils incluent les phases de rattrapage (après l'arrêt de 2 min et après la veille), pendant lesquelles les batchs sont plafonnés à 3 000 messages. Le débit de traitement (≈ 275 lignes/s pour Silver, ≈ 110 pour les fenêtres Gold, plus coûteuses à cause de l'état et du MERGE) dépasse largement le débit d'entrée, et c'est ce qui permet de résorber un retard.</p>
+<figure style="width:95%;margin:4px auto"><img src="../captures/partie5/P5_mc_ls_lake.png" style="--mh:92mm"><figcaption>Figure 11. <code>mc ls --recursive local/lake/</code> (extrait : 2 objets par dossier ; listing complet de 5 566 objets dans <code>captures/partie5/P5_mc_ls_lake_full.txt</code>). On y voit les couches Bronze, Silver et Gold (<code>_delta_log</code>) et les checkpoints.</figcaption></figure>
+</section>
+
+<!-- ============================== PARTIE 6 ============================== -->
+<section>
+<h2>6. Analyse de graphes avec GraphFrames et GraphX</h2>
+<h3>6.1 Préparation des données et modèle du graphe (Q1–Q2)</h3>
+<p>La source est la couche Silver complète : historique <code>silver/transactions_history</code> (partie 3) et flux <code>silver/transactions_clean</code> (partie 5), dédoublonnés sur <code>tx_id</code>. Cela représente 89 860 événements et 30 772 transactions, dont 25 697 complétées. Les identifiants métier servent d'identifiants stables : <code>W-…</code> (wallet), <code>D-…</code> (device), <code>M-…</code> (merchant). Les arêtes sont <b>agrégées</b> par couple (src, dst) avec <code>nb_tx</code>, <code>montant_total</code>, <code>first_seen</code> et <code>last_seen</code>. <code>USES_DEVICE</code> utilise toutes les transactions, <code>PAYS</code> et <code>TRANSFERS_TO</code> seulement les transactions COMPLETED. Les arêtes orphelines sont exclues par deux <code>left_semi</code> joins sur les sommets : 0 orpheline sur 24 447 arêtes.</p>
+<div class="row">
+<figure style="flex:1">
+<svg viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Segoe UI, sans-serif" font-size="10">
+  <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e8c"/></marker></defs>
+  <ellipse cx="70" cy="85" rx="55" ry="30" fill="#e8eef6" stroke="#1f4e8c"/><text x="70" y="80" text-anchor="middle" font-weight="bold" fill="#1f4e8c">wallet</text><text x="70" y="94" text-anchor="middle">1 122 · W-xxxxx</text>
+  <ellipse cx="260" cy="30" rx="58" ry="24" fill="#fff" stroke="#1f4e8c"/><text x="260" y="27" text-anchor="middle" font-weight="bold" fill="#1f4e8c">device</text><text x="260" y="40" text-anchor="middle">1 268 · D-xxxxxx</text>
+  <ellipse cx="260" cy="140" rx="58" ry="24" fill="#fff" stroke="#1f4e8c"/><text x="260" y="137" text-anchor="middle" font-weight="bold" fill="#1f4e8c">merchant</text><text x="260" y="150" text-anchor="middle">300 · M-xxx</text>
+  <line x1="120" y1="72" x2="203" y2="36" stroke="#1f4e8c" marker-end="url(#c)"/><text x="150" y="44" font-size="9">USES_DEVICE · 1 303</text>
+  <line x1="120" y1="98" x2="203" y2="135" stroke="#1f4e8c" marker-end="url(#c)"/><text x="150" y="130" font-size="9">PAYS · 17 209</text>
+  <path d="M30,62 C-5,20 60,5 72,54" fill="none" stroke="#1f4e8c" marker-end="url(#c)"/><text x="2" y="14" font-size="9">TRANSFERS_TO · 5 935</text>
+</svg>
+<figcaption>Figure 12. Modèle du graphe : 2 690 sommets, 24 447 arêtes agrégées.</figcaption></figure>
+<div style="flex:1.15">
+<table class="small">
+<tr><th colspan="2">Sommets <code>vertices</code></th><th colspan="2">Arêtes <code>edges</code></th></tr>
+<tr><td><code>id</code></td><td>string (clé)</td><td><code>src</code>, <code>dst</code></td><td>string (id des sommets)</td></tr>
+<tr><td><code>type</code></td><td>wallet / device / merchant</td><td><code>relationship</code></td><td>USES_DEVICE / PAYS / TRANSFERS_TO</td></tr>
+<tr><td><code>name</code>, <code>category</code>, <code>city</code></td><td>attributs des merchants</td><td><code>nb_tx</code></td><td>long : nombre de transactions</td></tr>
+<tr><td></td><td></td><td><code>montant_total</code></td><td>double (MAD)</td></tr>
+<tr><td></td><td></td><td><code>first_seen</code>, <code>last_seen</code></td><td>timestamp</td></tr>
+</table>
+<pre>relationship  nb_aretes  nb_tx   montant_total_mad
+PAYS          17209      18746   5 597 411
+TRANSFERS_TO   5935       6951   5 765 455
+USES_DEVICE    1303      30772  13 037 824
+Arêtes orphelines : 0</pre>
+</div>
+</div>
+
+<h3>6.2 Motifs GraphFrames (Q3)</h3>
+<p><b>Appareils partagés</b> : <code>find("(a)-[]->(d); (b)-[]->(d)")</code> sur le sous-graphe USES_DEVICE, avec <code>a.id &lt; b.id</code> pour ne compter chaque paire qu'une fois. <code>D-SHARED01</code> forme 300 paires (25 comptes, soit C(25,2) = 300). Les 11 autres appareils partagés ne le sont que par 2 comptes (appareils familiaux). Sur les 1 268 appareils, 1 256 ont un seul compte.<br>
+<b>Cycles</b> : <code>find("(a)-[]->(b); (b)-[]->(c); (c)-[]->(a)")</code> sur TRANSFERS_TO, avec <code>a &lt; b, a &lt; c</code> pour garder une seule rotation par cycle. Le motif trouve 72 triangles. Les 5 cycles injectés (W-910xx) ressortent nettement : 115 à 129 transferts et 0,53 à 0,59 M MAD chacun, contre 3 ou 4 transferts et moins de 4 000 MAD pour les triangles fortuits entre comptes ordinaires.<br>
+<b>Chaînes</b> compte → compte → commerçant : 97 023 chemins. Ce motif sert à suivre l'usage de fonds reçus, mais il est trop fréquent pour être un signal en soi.<br>
+<b>Degrés</b> : <code>inDegrees</code> sur TRANSFERS_TO = nombre d'émetteurs distincts. W-92000 et W-92100 reçoivent de 40 émetteurs (233 et 231 virements, montant moyen d'environ 50 MAD) et n'envoient rien (<code>outDegree</code> = 0).</p>
+<div class="row">
+<figure style="flex:1"><img src="../captures/partie6/P6_motif_appareil_partage.png" style="--mh:50mm"><figcaption>Figure 13. Motif « appareil partagé » et distribution du nombre de comptes par appareil.</figcaption></figure>
+<figure style="flex:1"><img src="../captures/partie6/P6_motif_cycles_chaines.png" style="--mh:58mm"><figcaption>Figure 14. Motif « cycle de transferts » (extrait) et chaînes compte → compte → commerçant.</figcaption></figure>
+</div>
+</section>
+
+<section>
+<h3>6.3 GraphX en Scala (Q4)</h3>
+<p>GraphFrames exporte les mêmes tables en Parquet (<code>gold/graph/vertices</code>, <code>gold/graph/edges</code>). Le script <code>graphx_analysis.scala</code>, lancé par <code>spark-shell -i</code>, attribue à chaque sommet un <b><code>VertexId</code> Long unique et stable</b> : le rang de l'identifiant dans l'ordre alphabétique (<code>sortByKey().zipWithIndex()</code>), donc le même id donne toujours le même VertexId. Il construit ensuite <code>Graph[(String,String),(String,Long,Double)](verticesRDD, edgesRDD)</code>, extrait le sous-graphe des transferts (<code>subgraph(epred = TRANSFERS_TO, vpred = wallet)</code> : 1 122 comptes, 5 935 arêtes) et calcule <code>inDegrees</code>/<code>outDegrees</code>, <code>connectedComponents()</code> et <code>pageRank(0.0001)</code>. Les résultats sont écrits dans <code>gold/graph/graphx_metrics</code>.</p>
+<div class="row">
+<figure style="flex:1"><img src="../captures/partie6/P6_graphx_resultats.png" style="--mh:105mm"><figcaption>Figure 15. Sortie du script GraphX : graphe complet, exemple d'usage des triplets, degrés, distribution des composantes (1 géante de 1 000 comptes, 2 de 41, 5 de 3, 25 isolés) et top PageRank.</figcaption></figure>
+<div style="flex:0.95">
+<figure><img src="../captures/partie6/P6_spark_master_graphx.png" style="--mh:38mm"><figcaption>Figure 16. Les deux applications sur le cluster : GraphX (Scala) lancée par le notebook GraphFrames (2 cœurs chacune).</figcaption></figure>
+<p><b>PageRank.</b> Les 5 premiers comptes (W-10000 à W-10004, scores de 14,8 à 19,2) sont des <b>comptes populaires légitimes</b> (environ 100 émetteurs, montants normaux). Les collecteurs W-92000 et W-92100 n'arrivent qu'en 6ᵉ et 7ᵉ position. <b>La centralité décrit une structure</b> : elle signale qu'un compte concentre des flux, pas qu'il fraude. Un commerçant informel, une association ou un compte familial central ont naturellement un PageRank élevé. Nous l'utilisons comme indicateur de priorité, jamais comme verdict.</p>
+</div>
+</div>
+
+<h3>6.4 Comparaison GraphX / GraphFrames (Q5)</h3>
+<p>Sur le <b>même sous-graphe des transferts</b>, nous avons rapproché les deux résultats par <code>id</code> (table <code>gold/graph_analysis/degree_comparison</code>). Sur 1 122 comptes, il y a <b>0 écart</b> d'<code>inDegree</code> et 0 écart d'<code>outDegree</code>, et le partitionnement en composantes est identique : aucune composante GraphFrames n'est découpée autrement par GraphX. Les identifiants de composante diffèrent (GraphFrames utilise ses propres ids Long, GraphX le plus petit VertexId), mais les ensembles de sommets sont les mêmes.</p>
+<table class="small">
+<tr><th></th><th>GraphFrames (PySpark)</th><th>GraphX (Scala)</th></tr>
+<tr><td>Modèle</td><td>DataFrames <code>id</code> / <code>src</code>, <code>dst</code>, ids string, attributs en colonnes</td><td>RDD typés <code>(VertexId: Long, VD)</code> et <code>Edge[ED]</code>, ids numériques obligatoires</td></tr>
+<tr><td>Points forts</td><td>Motifs déclaratifs <code>find()</code>, jointures et SQL, optimisés par Catalyst ; disponible en Python</td><td>Algorithmes itératifs (Pregel, PageRank, CC), <code>triplets</code>, <code>subgraph</code>, <code>aggregateMessages</code> ; typage à la compilation</td></tr>
+<tr><td>Degrés</td><td class="num">7,0 s</td><td class="num">2,2 s</td></tr>
+<tr><td>Composantes connexes</td><td class="num">35,3 s (<code>algorithm="graphx"</code>, conversion DataFrame ↔ RDD comprise)</td><td class="num">5,2 s</td></tr>
+<tr><td>PageRank (tol 1e-4)</td><td>non calculé</td><td class="num">31,5 s</td></tr>
+</table>
+<p>GraphX est plus rapide ici, sur un petit graphe : il travaille directement sur des RDD en cache, alors que GraphFrames construit et planifie un plan DataFrame à chaque étape. L'algorithme par défaut de <code>connectedComponents</code> dans GraphFrames (itérations sur DataFrames) a d'ailleurs saturé la mémoire du driver (1 Go). Nous avons donc utilisé <code>algorithm="graphx"</code>, qui délègue à GraphX. En revanche, GraphFrames est beaucoup plus simple pour l'exploration (motifs en une ligne, en Python) et s'intègre directement au reste du pipeline PySpark. Les temps sont mesurés sur un cluster de 4 cœurs partagé entre les deux applications : ce sont des ordres de grandeur.</p>
+<figure style="width:78%;margin:4px auto"><img src="../captures/partie6/P6_comparaison_degres.png" style="--mh:45mm"><figcaption>Figure 17. Rapprochement des degrés et des composantes, et temps d'exécution par outil.</figcaption></figure>
+</section>
+
+<section>
+<h3>6.5 Anomalies : seuils explicites et vérification (Q6)</h3>
+<table class="small">
+<tr><th>Type</th><th>Règle (seuil)</th><th>Justification</th><th>Détectés</th></tr>
+<tr><td><code>shared_device</code></td><td>appareil utilisé par <b>≥ 5 comptes</b></td><td>un appareil familial légitime en a 2 ; 99 % des appareils en ont 1</td><td>D-SHARED01 (25)</td></tr>
+<tr><td><code>collector</code></td><td><b>≥ 20 émetteurs distincts et montant moyen reçu &lt; 100 MAD</b></td><td>un compte populaire reçoit aussi beaucoup, mais des montants normaux (385 à 545 MAD en moyenne)</td><td>W-92000, W-92100</td></tr>
+<tr><td><code>cycle</code></td><td>cycle de 3 comptes avec <b>≥ 6 transferts</b> au total</td><td>l'argent revient au point de départ de façon répétée ; un triangle fortuit compte 3 ou 4 transferts</td><td>5 cycles (15 comptes)</td></tr>
+<tr><td><code>isolated_component</code></td><td>composante de <b>3 à 100 comptes</b>, séparée de la composante géante</td><td>le réseau normal forme une seule grande composante ; un petit groupe fermé est atypique</td><td>7 (2 × 41 + 5 × 3 comptes)</td></tr>
+</table>
+<p>Chaque cas est enregistré avec <code>anomaly_type</code>, <code>entity_id</code>, la métrique, sa valeur, le seuil, un <b>motif en clair</b> et les entités liées (comptes de l'appareil, émetteurs du collecteur, membres du cycle). Nous avons ensuite vérifié la liste <b>séparément</b> contre la vérité terrain du générateur (<code>fraud_ground_truth.json</code>).</p>
+<div class="row">
+<figure style="flex:1.1"><img src="../captures/partie6/P6_cas_suspects.png" style="--mh:95mm"><figcaption>Figure 18. Liste motivée des cas inhabituels, puis évaluation contre les scénarios injectés : précision et rappel par règle, avec des variantes naïves pour estimer les faux positifs.</figcaption></figure>
+<div style="flex:0.9">
+<p><b>Résultats.</b> Les 4 règles retrouvent <b>tous</b> les scénarios injectés (rappel 1,0) <b>sans faux positif</b> (précision 1,0) : l'appareil partagé, les 2 collecteurs, les 15 comptes des 5 cycles, et les 97 comptes des composantes isolées (les 2 collecteurs avec leurs 40 émetteurs, et les 5 cycles).</p>
+<p><b>Faux positifs estimés.</b> Les seuils comptent. Avec le <b>degré seul</b> (≥ 20 émetteurs), on signale 5 faux collecteurs, les comptes populaires W-10000 à W-10004 (précision 0,29). Avec <b>tout triangle</b> comme cycle, 173 comptes ordinaires sur 188 sont signalés à tort (précision 0,08). Combiner une métrique de structure (degré, cycle) avec une métrique de comportement (montant moyen, répétition) est ce qui élimine les faux positifs. Les 11 appareils familiaux à 2 comptes, sous le seuil de 5, ne sont pas signalés.</p>
+<p class="note">Ces cas sont des <b>structures à examiner</b> par un analyste conformité, pas des fraudes prouvées. Les seuils ont été choisis en connaissant le générateur. Sur des données réelles, il faudrait les recalibrer (par exemple par percentiles) et mesurer les faux positifs sur des cas étiquetés.</p>
+</div>
+</div>
+
+<h3>6.6 Restitution (Q7)</h3>
+<p>Les anomalies sont écrites en Parquet dans <code>lake/gold/graph_analysis/anomalies/</code>, <b>partitionnées par <code>anomaly_type</code></b>. Les métriques du tableau de bord conformité sont écrites dans <code>gold/graph_analysis/dashboard_metrics/</code> : sommets par type, comptes par appareil (max et p99), nombre de cas par type, précision par règle. La comparaison des degrés est dans <code>gold/graph_analysis/degree_comparison/</code>.</p>
+<div class="row">
+<figure style="flex:1.25"><img src="../captures/partie6/partie6_subgraphe_suspect.png" style="--mh:75mm"><figcaption>Figure 19. Sous-graphe suspect (networkx) : l'appareil partagé D-SHARED01 et ses 25 comptes, un cycle W-91001 → W-91002 → W-91003 avec les montants cumulés, et le collecteur W-92000 avec ses 40 émetteurs.</figcaption></figure>
+<div style="flex:1">
+<figure><img src="../captures/partie6/partie6_anomalies_par_type.png" style="--mh:38mm"><figcaption>Figure 20. Indicateur pour le tableau de bord : nombre de cas par type.</figcaption></figure>
+<figure><img src="../captures/partie6/P6_exports_parquet.png" style="--mh:38mm"><figcaption>Figure 21. Exports Parquet : <code>gold/graph_analysis/</code> (anomalies partitionnées par type, métriques, comparaison) et <code>gold/graph/</code>.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section>
+<h2>7. Versions, lancement et limites</h2>
+<table class="small">
+<tr><th>Composant</th><th>Version</th><th>Ajout / lancement</th></tr>
+<tr><td>Spark (Master + 2 Workers, Jupyter)</td><td>3.5.1, <b>Scala 2.12.18</b>, Java 11, Python 3.8</td><td>image <code>apache/spark:3.5.1-python3</code></td></tr>
+<tr><td>Kafka (KRaft)</td><td>3.7.0 ; connecteur <code>spark-sql-kafka-0-10_2.12:3.5.1</code></td><td><code>spark.jars.packages</code> (<code>common.py</code>)</td></tr>
+<tr><td>Delta Lake</td><td><code>delta-spark_2.12:3.2.0</code> (compatible Spark 3.5)</td><td>idem, plus les extensions <code>DeltaSparkSessionExtension</code> et <code>DeltaCatalog</code></td></tr>
+<tr><td>GraphFrames</td><td><code>graphframes:graphframes:0.8.3-spark3.5-s_2.12</code></td><td><code>get_spark(…, graphframes=True)</code> ajoute le package et le dépôt <code>repos.spark-packages.org</code> ; le jar contient le module Python <code>graphframes</code></td></tr>
+<tr><td>GraphX</td><td>intégré à Spark 3.5.1 (Scala 2.12)</td><td><code>spark-shell --name SahlPay-P6-GraphX --properties-file graphx.conf -i graphx_analysis.scala</code>, lancé depuis le notebook ou en terminal</td></tr>
+<tr><td>Stockage</td><td>MinIO, <code>hadoop-aws:3.3.4</code></td><td>connecteur <code>s3a://lake</code> (path-style)</td></tr>
+</table>
+<p><b>Ressources.</b> Le cluster compte 4 cœurs, et une application standalone prend par défaut tous les cœurs libres. <code>get_spark</code> fixe donc <code>spark.cores.max</code> pour chaque application : 3 pour le pipeline, 1 pour le contrôle et la reprise, 2 pour GraphFrames et 2 pour GraphX. Cela permet de faire tourner le contrôle pendant que le flux tourne.</p>
+<p><b>Limites.</b></p>
+<ul>
+  <li>Les données sont synthétiques et les scénarios de fraude volontairement nets : les seuils sont faciles à fixer quand on connaît le générateur.</li>
+  <li>L'analyse de graphes est faite <b>en batch</b> sur un instantané de Silver, et seuls les cycles de longueur 3 sont recherchés.</li>
+  <li>Un événement en retard de plus de 10 min est absent des KPI fenêtrés (il reste dans Bronze et Silver).</li>
+  <li>Le cluster local limite les mesures de performance.</li>
+  <li>Le groupe Kafka <code>sahlpay-silver</code> est une copie <i>informative</i> du checkpoint : la reprise repose uniquement sur le checkpoint.</li>
+</ul>
+<p><b>Reproductibilité.</b> Les commandes de chaque étape sont décrites dans <code>README.md</code> et <code>GUIDE_JALON2.md</code>. Toutes les captures sont regroupées dans <code>captures/partie4</code>, <code>captures/partie5</code> et <code>captures/partie6</code>, en texte et en PNG.</p>
+</section>
+
+</body>
+</html>

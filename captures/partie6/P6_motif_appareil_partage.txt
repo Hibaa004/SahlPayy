@@ -1,0 +1,26 @@
+# Motif GraphFrames  g_dev.find("(a)-[]->(d); (b)-[]->(d)")  avec a.id < b.id : appareils partagés par plusieurs comptes
++----------+---------+----------+
+|device_id |nb_paires|nb_comptes|
++----------+---------+----------+
+|D-SHARED01|300      |25        |
+|D-920685  |1        |2         |
+|D-4e6f65  |1        |2         |
+|D-244429  |1        |2         |
+|D-57b3cc  |1        |2         |
+|D-ef6ce5  |1        |2         |
+|D-58680c  |1        |2         |
+|D-f809c4  |1        |2         |
+|D-2fba0f  |1        |2         |
+|D-cb14a4  |1        |2         |
+|D-6ae271  |1        |2         |
+|D-971426  |1        |2         |
++----------+---------+----------+
+
+Distribution : nombre de comptes par appareil
++----------+-----+
+|nb_comptes|count|
++----------+-----+
+|         1| 1256|
+|         2|   11|
+|        25|    1|
++----------+-----+

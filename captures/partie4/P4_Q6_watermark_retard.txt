@@ -1,0 +1,61 @@
+# Q6 : événements arrivés avec plus de 10 min de retard (requête late_events)
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00000730|AUTHORIZED|Rabat     |2026-12-08 09:42:45|2026-12-08 09:54:27.67 |702     |
+|TX-00000735|COMPLETED |Marrakech |2026-12-08 09:40:58|2026-12-08 09:54:29.764|811     |
+|TX-00000727|AUTHORIZED|Kenitra   |2026-12-08 09:41:20|2026-12-08 09:54:26.338|786     |
+|TX-00000738|AUTHORIZED|Casablanca|2026-12-08 09:44:24|2026-12-08 09:54:27.263|603     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-----------+---------+------+-------------------+-----------------------+--------+
+|tx_id      |status   |city  |event_time         |kafka_ts               |retard_s|
++-----------+---------+------+-------------------+-----------------------+--------+
+|TX-00000767|COMPLETED|Agadir|2026-12-08 09:44:24|2026-12-08 09:54:35.158|611     |
++-----------+---------+------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00000865|INITIATED |Rabat     |2026-12-08 09:41:44|2026-12-08 09:54:43.419|779     |
+|TX-00000862|INITIATED |Marrakech |2026-12-08 09:42:38|2026-12-08 09:54:42.916|724     |
+|TX-00000878|AUTHORIZED|Casablanca|2026-12-08 09:44:07|2026-12-08 09:54:47.344|640     |
+|TX-00000821|AUTHORIZED|Agadir    |2026-12-08 09:41:16|2026-12-08 09:54:40.711|804     |
+|TX-00000880|AUTHORIZED|Agadir    |2026-12-08 09:42:28|2026-12-08 09:54:48.219|740     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+# Journal du listener (watermark = max(event_time) - 10 min ; lignes écartées par le watermark)
+[WATERMARK] batch=0 lignes=1 max_event_time=2026-12-08T09:54:20.000Z watermark=1970-01-01T00:00:00.000Z lignes_ecartees_par_watermark=0 etat=1
+[WATERMARK] batch=1 lignes=171 max_event_time=2026-12-08T09:54:30.000Z watermark=2026-12-08T09:44:20.000Z lignes_ecartees_par_watermark=0 etat=17
+[WATERMARK] batch=2 lignes=172 max_event_time=2026-12-08T09:54:39.000Z watermark=2026-12-08T09:44:30.000Z lignes_ecartees_par_watermark=0 etat=20
+[WATERMARK] batch=3 lignes=201 max_event_time=2026-12-08T09:54:49.000Z watermark=2026-12-08T09:44:39.000Z lignes_ecartees_par_watermark=0 etat=22
+[WATERMARK] batch=4 lignes=181 max_event_time=2026-12-08T09:54:59.000Z watermark=2026-12-08T09:44:49.000Z lignes_ecartees_par_watermark=0 etat=23
+[WATERMARK] batch=5 lignes=223 max_event_time=2026-12-08T09:55:09.000Z watermark=2026-12-08T09:44:59.000Z lignes_ecartees_par_watermark=0 etat=35
+[WATERMARK] batch=6 lignes=155 max_event_time=2026-12-08T09:55:19.000Z watermark=2026-12-08T09:45:09.000Z lignes_ecartees_par_watermark=0 etat=28
+[WATERMARK] batch=7 lignes=195 max_event_time=2026-12-08T09:55:29.000Z watermark=2026-12-08T09:45:19.000Z lignes_ecartees_par_watermark=2 etat=29
+[WATERMARK] batch=8 lignes=191 max_event_time=2026-12-08T09:55:39.000Z watermark=2026-12-08T09:45:29.000Z lignes_ecartees_par_watermark=4 etat=29
+[WATERMARK] batch=9 lignes=197 max_event_time=2026-12-08T09:55:49.000Z watermark=2026-12-08T09:45:39.000Z lignes_ecartees_par_watermark=1 etat=29
+[WATERMARK] batch=10 lignes=166 max_event_time=2026-12-08T09:55:59.000Z watermark=2026-12-08T09:45:49.000Z lignes_ecartees_par_watermark=4 etat=30
+[WATERMARK] batch=11 lignes=173 max_event_time=2026-12-08T09:56:09.000Z watermark=2026-12-08T09:45:59.000Z lignes_ecartees_par_watermark=2 etat=30
+[WATERMARK] batch=12 lignes=176 max_event_time=2026-12-08T09:56:19.000Z watermark=2026-12-08T09:46:09.000Z lignes_ecartees_par_watermark=1 etat=30
+[WATERMARK] batch=13 lignes=190 max_event_time=2026-12-08T09:56:29.000Z watermark=2026-12-08T09:46:19.000Z lignes_ecartees_par_watermark=1 etat=30
+[WATERMARK] batch=14 lignes=240 max_event_time=2026-12-08T09:56:39.000Z watermark=2026-12-08T09:46:29.000Z lignes_ecartees_par_watermark=0 etat=30
+[WATERMARK] batch=15 lignes=176 max_event_time=2026-12-08T09:56:49.000Z watermark=2026-12-08T09:46:39.000Z lignes_ecartees_par_watermark=3 etat=30
+
+# Lecture (watermark_demo : fenêtres de 5 min, watermark 10 min)
+# TX-00001085 | Meknes | event_time 09:40:28 | arrivé 09:55:23 (retard 895 s ~ 15 min)
+#   -> fenêtre [09:40, 09:45) ; au batch 7 le watermark vaut 09:45:19 > fin de fenêtre 09:45:00
+#   -> fenêtre déjà finalisée, état purgé : l'événement est ÉCARTÉ (lignes_ecartees_par_watermark=2 au batch 7)
+# TX-00000735 | Marrakech | event_time 09:40:58 | arrivé 09:54:29 (retard 811 s)
+#   -> au batch 1 le watermark ne vaut que 09:44:20 < 09:45:00 : la fenêtre est encore ouverte, l'événement est ACCEPTÉ
+# Règle : un événement est ignoré dès que la fin de sa fenêtre est <= watermark (= max(event_time) - 10 min).
+#         Avec 15 min de retard, event_time + 5 min <= maintenant - 10 min : il est toujours écarté.

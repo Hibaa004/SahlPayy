@@ -1,0 +1,7 @@
+
+Consumer group 'sahlpay-silver' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+sahlpay-silver  transactions    0          9047            10331           1284            -               -               -
+sahlpay-silver  transactions    1          8488            9773            1285            -               -               -
+sahlpay-silver  transactions    2          9051            10344           1293            -               -               -

@@ -1,0 +1,107 @@
+# Requête city_status : nombre d'événements par ville x statut, outputMode complete
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   29|
+|    Agadir| COMPLETED|   29|
+|    Agadir| INITIATED|   29|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  115|
+|Casablanca| COMPLETED|  108|
+|Casablanca| INITIATED|  124|
+|Casablanca|  REJECTED|   21|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   40|
+|       Fes| COMPLETED|   39|
+|       Fes| INITIATED|   44|
+|       Fes|  REJECTED|    1|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   26|
+|   Kenitra| COMPLETED|   24|
+|   Kenitra| INITIATED|   26|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   41|
+| Marrakech| COMPLETED|   39|
+| Marrakech| INITIATED|   43|
+| Marrakech|  REJECTED|    3|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   22|
+|    Meknes| COMPLETED|   21|
+|    Meknes| INITIATED|   25|
+|    Meknes|  REJECTED|    1|
+|     Oujda|AUTHORIZED|    9|
+|     Oujda| COMPLETED|    9|
+|     Oujda| INITIATED|   13|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   67|
+|     Rabat| COMPLETED|   63|
+|     Rabat| INITIATED|   71|
+|     Rabat|  REJECTED|    7|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   52|
+|    Tanger| COMPLETED|   50|
+|    Tanger| INITIATED|   58|
+|    Tanger|  REJECTED|    6|
+|   Tetouan|AUTHORIZED|   11|
+|   Tetouan| COMPLETED|   11|
+|   Tetouan| INITIATED|   10|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   32|
+|    Agadir| COMPLETED|   32|
+|    Agadir| INITIATED|   32|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  132|
+|Casablanca| COMPLETED|  121|
+|Casablanca| INITIATED|  137|
+|Casablanca|  REJECTED|   25|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   48|
+|       Fes| COMPLETED|   48|
+|       Fes| INITIATED|   50|
+|       Fes|  REJECTED|    3|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   30|
+|   Kenitra| COMPLETED|   28|
+|   Kenitra| INITIATED|   31|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   44|
+| Marrakech| COMPLETED|   41|
+| Marrakech| INITIATED|   50|
+| Marrakech|  REJECTED|    5|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   27|
+|    Meknes| COMPLETED|   26|
+|    Meknes| INITIATED|   30|
+|    Meknes|  REJECTED|    2|
+|     Oujda|AUTHORIZED|    9|
+|     Oujda| COMPLETED|    9|
+|     Oujda| INITIATED|   13|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   74|
+|     Rabat| COMPLETED|   72|
+|     Rabat| INITIATED|   78|
+|     Rabat|  REJECTED|    8|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   67|
+|    Tanger| COMPLETED|   63|
+|    Tanger| INITIATED|   66|
+|    Tanger|  REJECTED|    7|
+|   Tetouan|AUTHORIZED|   13|
+|   Tetouan| COMPLETED|   12|
+|   Tetouan| INITIATED|   12|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+

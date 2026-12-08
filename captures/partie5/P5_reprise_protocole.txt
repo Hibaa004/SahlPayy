@@ -1,0 +1,39 @@
+===== 1. AVANT arrêt (pipeline en marche) (2026-12-08 10:15:15 UTC) =====
+Silver transactions_clean : 25301 lignes | doublons (tx_id, status) : 0
+checkpoints/silver/offsets : batches 0..29 | commits : ..29
+Contenu de offsets/29 : {"0": 8451, "1": 7986, "2": 8419}
+partition | checkpoint | fin log Kafka |   lag
+        0 |       8451 |          8932 |   481
+        1 |       7986 |          8393 |   407
+        2 |       8419 |          8912 |   493
+
+PS C:\sahlpay> # Ctrl+C dans le terminal de partie5.py  (10:15:16 UTC)
+Arrêt demandé : fin des micro-batches en cours puis arrêt (le checkpoint est conservé)…
+  requête silver arrêtée
+  requête gold_tumbling arrêtée
+  requête gold_sliding arrêtée
+  requête gold_sessions arrêtée
+pipeline arrêté à 10:15:19 UTC
+
+===== 2. PIPELINE ARRÊTÉ depuis 2 min (le producteur continue) (2026-12-08 10:18:11 UTC) =====
+Silver transactions_clean : 25810 lignes | doublons (tx_id, status) : 0
+checkpoints/silver/offsets : batches 0..32 | commits : ..32
+Contenu de offsets/32 : {"0": 9047, "1": 8488, "2": 9051}
+partition | checkpoint | fin log Kafka |   lag
+        0 |       9047 |         10038 |   991
+        1 |       8488 |          9512 |  1024
+        2 |       9051 |         10112 |  1061
+
+PS C:\sahlpay> docker exec -it -w /home/work/work jupyter python3 partie5.py   # relance (10:18:26 UTC)
+[10:19:39] silver         batch=33   lignes=2999  debit=102 l/s duree=29458 ms watermark=2026-12-08T10:04:59.000Z ecartees_watermark=38 offsets={'transactions': {'2': 10065, '1': 9469, '0': 10051}}
+[10:19:58] silver         batch=34   lignes=2479  debit=127 l/s duree=19503 ms watermark=2026-12-08T10:07:38.000Z ecartees_watermark=15 offsets={'transactions': {'2': 10901, '1': 10262, '0': 10901}}
+[10:20:08] silver         batch=35   lignes=439   debit=57 l/s duree=7663 ms watermark=2026-12-08T10:09:38.000Z ecartees_watermark=4 offsets={'transactions': {'2': 11064, '1': 10395, '0': 11044}}
+
+===== 3. APRÈS redémarrage (lecture du checkpoint à 10:20:13 UTC) =====
+Silver transactions_clean : 32126 lignes | doublons (tx_id, status) : 0
+checkpoints/silver/offsets : batches 0..36 | commits : ..35
+Contenu de offsets/36 : {"0": 11190, "1": 10622, "2": 11273}
+partition | checkpoint | fin log Kafka |   lag
+        0 |      11190 |         11369 |   179
+        1 |      10622 |         10810 |   188
+        2 |      11273 |         11460 |   187

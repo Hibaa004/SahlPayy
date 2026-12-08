@@ -1,0 +1,41 @@
+# Modèle du graphe (GraphFrame(vertices, edges)) : schémas, sommets par type, arêtes par relation, contrôle des orphelines
+Silver streaming (partie 5) : 89425 événements
+Événements Silver : 89860 | transactions : 30772 | complétées : 25697
+
+Arêtes avant filtrage : 24447 | après : 24447
+
+Schéma des sommets
+root
+ |-- id: string (nullable = true)
+ |-- type: string (nullable = false)
+ |-- name: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- city: string (nullable = true)
+
+Schéma des arêtes
+root
+ |-- src: string (nullable = true)
+ |-- dst: string (nullable = true)
+ |-- relationship: string (nullable = false)
+ |-- nb_tx: long (nullable = false)
+ |-- montant_total: double (nullable = true)
+ |-- first_seen: timestamp (nullable = true)
+ |-- last_seen: timestamp (nullable = true)
+
++--------+-----+
+|    type|count|
++--------+-----+
+|  device| 1268|
+|merchant|  300|
+|  wallet| 1122|
++--------+-----+
+
++------------+---------+-----+-----------------+
+|relationship|nb_aretes|nb_tx|montant_total_mad|
++------------+---------+-----+-----------------+
+|        PAYS|    17209|18746|       5597411.49|
+|TRANSFERS_TO|     5935| 6951|       5765454.65|
+| USES_DEVICE|     1303|30772|    1.303782371E7|
++------------+---------+-----+-----------------+
+
+Arêtes orphelines : 0

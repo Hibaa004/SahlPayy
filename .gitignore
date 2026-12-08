@@ -17,3 +17,9 @@ derby.log
 # Environnement local
 .env
 .claude/
+
+# Journaux des listeners streaming (parties 4 et 5)
+work/work/logs/
+
+# Corbeille JupyterLab
+.Trash-*/

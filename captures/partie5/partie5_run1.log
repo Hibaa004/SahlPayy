@@ -1,0 +1,572 @@
+https://repos.spark-packages.org added as a remote repository with the name: repo-1
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-4610192d-db9b-40f0-a6d2-2ece39b09888;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 467ms :: artifacts dl 16ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-4610192d-db9b-40f0-a6d2-2ece39b09888
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/7ms)
+26/12/08 09:59:02 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/08 09:59:06 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/08 09:59:21 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:59:22 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:59:22 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:59:25 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:59:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:59:26 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:59:28 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+Requêtes actives : ['silver', 'gold_tumbling', 'gold_sliding', 'gold_sessions']
+26/12/08 09:59:29 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:59:30 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/08 09:59:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 30000 milliseconds, but spent 34936 milliseconds
+[09:59:57] silver         batch=0    lignes=2999  debit=86 l/s duree=34877 ms watermark=1970-01-01T00:00:00.000Z ecartees_watermark=0 offsets={'transactions': {'2': 1027, '1': 976, '0': 996}}
+[GOLD sliding] batch=0 : 46 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
+[09:59:59] gold_sessions  batch=0    lignes=2999  debit=108 l/s duree=27762 ms watermark=1970-01-01T00:00:00.000Z ecartees_watermark=0 offsets={'transactions': {'2': 1030, '1': 975, '0': 994}}
+[GOLD tumbling] batch=0 : 28 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Casablanca|16   |5       |0.3125    |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Fes       |8    |0       |0.0       |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Kenitra   |3    |0       |0.0       |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Marrakech |9    |1       |0.1111    |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Meknes    |5    |1       |0.2       |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:00:02] gold_sliding   batch=0    lignes=2998  debit=86 l/s duree=34812 ms watermark=1970-01-01T00:00:00.000Z ecartees_watermark=0 offsets={'transactions': {'2': 1028, '1': 975, '0': 995}}
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Agadir    |186          |64             |56          |8          |12558.88         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Casablanca|790          |266            |212         |54         |93726.73         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Fes       |288          |94             |87          |7          |25488.4          |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Kenitra   |163          |53             |46          |7          |11688.49         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Marrakech |263          |88             |77          |11         |49445.15         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:00:04] gold_tumbling  batch=0    lignes=2998  debit=78 l/s duree=38656 ms watermark=1970-01-01T00:00:00.000Z ecartees_watermark=0 offsets={'transactions': {'2': 1028, '1': 975, '0': 995}}
+[10:00:05] silver         batch=1    lignes=2999  debit=415 l/s duree=7221 ms watermark=2026-12-08T09:45:17.000Z ecartees_watermark=0 offsets={'transactions': {'2': 2064, '1': 1934, '0': 2000}}
+[10:00:11] silver         batch=2    lignes=2512  debit=382 l/s duree=6569 ms watermark=2026-12-08T09:48:01.000Z ecartees_watermark=15 offsets={'transactions': {'2': 2930, '1': 2732, '0': 2848}}
+[10:00:22] gold_sessions  batch=1    lignes=2999  debit=139 l/s duree=21595 ms watermark=2026-12-08T09:45:17.000Z ecartees_watermark=0 offsets={'transactions': {'2': 2064, '1': 1932, '0': 2002}}
+[GOLD tumbling] batch=1 : 20 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=1 : 42 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Agadir    |335          |114            |99          |15         |27958.03         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Casablanca|1570         |530            |424         |106        |166735.32        |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Fes       |564          |191            |172         |19         |54674.26         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Kenitra   |337          |111            |99          |12         |26554.97         |
+|2026-12-08 09:50:00|2026-12-08 10:00:00|Marrakech |564          |190            |164         |26         |94232.83         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:00:35] gold_tumbling  batch=1    lignes=2998  debit=97 l/s duree=30978 ms watermark=2026-12-08T09:45:17.000Z ecartees_watermark=0 offsets={'transactions': {'2': 2063, '1': 1931, '0': 2002}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Agadir    |49   |7       |0.1429    |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Casablanca|272  |54      |0.1985    |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Fes       |102  |12      |0.1176    |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Kenitra   |61   |5       |0.082     |
+|2026-12-08 09:55:00|2026-12-08 10:05:00|Marrakech |109  |16      |0.1468    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:00:35] silver         batch=3    lignes=480   debit=86 l/s duree=5598 ms watermark=2026-12-08T09:50:04.000Z ecartees_watermark=1 offsets={'transactions': {'2': 3102, '1': 2889, '0': 2999}}
+[10:00:35] gold_sliding   batch=1    lignes=2998  debit=86 l/s duree=34985 ms watermark=2026-12-08T09:45:17.000Z ecartees_watermark=0 offsets={'transactions': {'2': 2062, '1': 1932, '0': 2002}}
+[10:01:04] silver         batch=4    lignes=594   debit=140 l/s duree=4236 ms watermark=2026-12-08T09:50:29.000Z ecartees_watermark=8 offsets={'transactions': {'2': 3335, '1': 3051, '0': 3198}}
+[10:01:10] gold_sessions  batch=2    lignes=2999  debit=313 l/s duree=9585 ms watermark=2026-12-08T09:48:01.000Z ecartees_watermark=15 offsets={'transactions': {'2': 3127, '1': 2868, '0': 3002}}
+[GOLD tumbling] batch=2 : 28 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=2 : 44 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |42           |14             |11          |3          |7874.38          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|146          |53             |48          |5          |11912.81         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |56           |17             |16          |1          |9225.91          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |29           |10             |8           |2          |3048.49          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |61           |17             |13          |4          |8582.52          |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:01:16] gold_tumbling  batch=2    lignes=2999  debit=187 l/s duree=16042 ms watermark=2026-12-08T09:48:01.000Z ecartees_watermark=15 offsets={'transactions': {'2': 3126, '1': 2867, '0': 3002}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |14   |3       |0.2143    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|53   |5       |0.0943    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |17   |1       |0.0588    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |10   |2       |0.2       |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |17   |4       |0.2353    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:01:16] gold_sliding   batch=2    lignes=2999  debit=182 l/s duree=16454 ms watermark=2026-12-08T09:48:01.000Z ecartees_watermark=15 offsets={'transactions': {'2': 3126, '1': 2867, '0': 3002}}
+[10:01:31] silver         batch=5    lignes=636   debit=408 l/s duree=1557 ms watermark=2026-12-08T09:50:59.000Z ecartees_watermark=6 offsets={'transactions': {'2': 3559, '1': 3234, '0': 3427}}
+[10:02:03] silver         batch=6    lignes=659   debit=211 l/s duree=3125 ms watermark=2026-12-08T09:51:29.000Z ecartees_watermark=5 offsets={'transactions': {'2': 3838, '1': 3434, '0': 3607}}
+[10:02:07] gold_sessions  batch=3    lignes=1882  debit=250 l/s duree=7518 ms watermark=2026-12-08T09:50:33.000Z ecartees_watermark=6 offsets={'transactions': {'2': 3838, '1': 3434, '0': 3607}}
+[GOLD sliding] batch=3 : 38 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |56   |8       |0.1429    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|216  |25      |0.1157    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |74   |12      |0.1622    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |44   |9       |0.2045    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |81   |15      |0.1852    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[GOLD tumbling] batch=3 : 25 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[10:02:12] gold_sliding   batch=3    lignes=1884  debit=157 l/s duree=12036 ms watermark=2026-12-08T09:50:33.000Z ecartees_watermark=6 offsets={'transactions': {'2': 3838, '1': 3434, '0': 3607}}
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |169          |56             |48          |8          |21014.56         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|629          |216            |191         |25         |72752.74         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |213          |74             |62          |12         |27198.07         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |130          |44             |35          |9          |10906.18         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |247          |81             |66          |15         |27250.43         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:02:12] gold_tumbling  batch=3    lignes=1884  debit=152 l/s duree=12407 ms watermark=2026-12-08T09:50:33.000Z ecartees_watermark=6 offsets={'transactions': {'2': 3838, '1': 3434, '0': 3607}}
+[10:02:31] silver         batch=7    lignes=642   debit=379 l/s duree=1694 ms watermark=2026-12-08T09:51:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 4055, '1': 3648, '0': 3818}}
+[10:03:04] silver         batch=8    lignes=606   debit=159 l/s duree=3804 ms watermark=2026-12-08T09:52:29.000Z ecartees_watermark=4 offsets={'transactions': {'2': 4257, '1': 3844, '0': 4026}}
+[10:03:06] gold_sessions  batch=4    lignes=1248  debit=184 l/s duree=6765 ms watermark=2026-12-08T09:51:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 4257, '1': 3844, '0': 4026}}
+[GOLD tumbling] batch=4 : 18 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=4 : 27 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |250          |84             |71          |13         |28214.36         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|983          |335            |289         |46         |120452.94        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |332          |116            |97          |19         |42564.98         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |190          |66             |52          |14         |23568.26         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |370          |120            |100         |20         |48614.33         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:03:12] gold_tumbling  batch=4    lignes=1248  debit=104 l/s duree=12056 ms watermark=2026-12-08T09:51:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 4257, '1': 3844, '0': 4026}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |84   |13      |0.1548    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|335  |46      |0.1373    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |116  |19      |0.1638    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |66   |14      |0.2121    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |120  |20      |0.1667    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:03:12] gold_sliding   batch=4    lignes=1248  debit=100 l/s duree=12509 ms watermark=2026-12-08T09:51:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 4257, '1': 3844, '0': 4026}}
+[10:03:31] silver         batch=9    lignes=642   debit=366 l/s duree=1753 ms watermark=2026-12-08T09:52:59.000Z ecartees_watermark=8 offsets={'transactions': {'2': 4460, '1': 4064, '0': 4245}}
+[10:04:03] silver         batch=10   lignes=643   debit=189 l/s duree=3411 ms watermark=2026-12-08T09:53:29.000Z ecartees_watermark=7 offsets={'transactions': {'2': 4690, '1': 4280, '0': 4442}}
+[10:04:07] gold_sessions  batch=5    lignes=1285  debit=179 l/s duree=7184 ms watermark=2026-12-08T09:52:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 4690, '1': 4280, '0': 4442}}
+[GOLD tumbling] batch=5 : 18 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=5 : 30 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |313          |108            |91          |17         |32765.33         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|1365         |464            |400         |64         |166105.98        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |430          |148            |124         |24         |47352.63         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |270          |93             |75          |18         |34146.92         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |504          |165            |135         |30         |75421.32         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |108  |17      |0.1574    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|464  |64      |0.1379    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |148  |24      |0.1622    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |93   |18      |0.1935    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |165  |30      |0.1818    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:04:11] gold_tumbling  batch=5    lignes=1285  debit=110 l/s duree=11648 ms watermark=2026-12-08T09:52:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 4690, '1': 4280, '0': 4442}}
+[10:04:12] gold_sliding   batch=5    lignes=1285  debit=108 l/s duree=11944 ms watermark=2026-12-08T09:52:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 4690, '1': 4280, '0': 4442}}
+[10:04:31] silver         batch=11   lignes=604   debit=392 l/s duree=1539 ms watermark=2026-12-08T09:53:59.000Z ecartees_watermark=11 offsets={'transactions': {'2': 4889, '1': 4483, '0': 4644}}
+[10:05:03] silver         batch=12   lignes=647   debit=209 l/s duree=3092 ms watermark=2026-12-08T09:54:29.000Z ecartees_watermark=7 offsets={'transactions': {'2': 5041, '1': 4727, '0': 4895}}
+[10:05:08] gold_sessions  batch=6    lignes=1249  debit=154 l/s duree=8093 ms watermark=2026-12-08T09:53:59.000Z ecartees_watermark=13 offsets={'transactions': {'2': 5041, '1': 4726, '0': 4894}}
+[GOLD sliding] batch=6 : 30 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
+[GOLD tumbling] batch=6 : 19 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |132  |21      |0.1591    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|581  |85      |0.1463    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |190  |31      |0.1632    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |126  |25      |0.1984    |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |203  |34      |0.1675    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |396          |132            |111         |21         |39260.17         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|1695         |581            |496         |85         |201052.72        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |553          |190            |159         |31         |58268.25         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |360          |126            |101         |25         |42997.09         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |615          |203            |169         |34         |93077.4          |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:05:12] gold_sliding   batch=6    lignes=1249  debit=106 l/s duree=11838 ms watermark=2026-12-08T09:53:59.000Z ecartees_watermark=13 offsets={'transactions': {'2': 5041, '1': 4726, '0': 4894}}
+[10:05:12] gold_tumbling  batch=6    lignes=1249  debit=103 l/s duree=12085 ms watermark=2026-12-08T09:53:59.000Z ecartees_watermark=13 offsets={'transactions': {'2': 5041, '1': 4726, '0': 4894}}
+[10:05:31] silver         batch=13   lignes=610   debit=480 l/s duree=1272 ms watermark=2026-12-08T09:54:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 5221, '1': 4930, '0': 5122}}
+[10:06:03] silver         batch=14   lignes=566   debit=172 l/s duree=3285 ms watermark=2026-12-08T09:55:29.000Z ecartees_watermark=11 offsets={'transactions': {'2': 5372, '1': 5138, '0': 5329}}
+[10:06:07] gold_sessions  batch=7    lignes=1177  debit=165 l/s duree=7154 ms watermark=2026-12-08T09:54:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 5372, '1': 5138, '0': 5328}}
+[GOLD tumbling] batch=7 : 18 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=7 : 34 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |497          |167            |142         |25         |51132.97         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|2003         |683            |585         |98         |252590.92        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |656          |226            |193         |33         |72010.6          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |435          |151            |122         |29         |53006.72         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |734          |244            |202         |42         |117761.71        |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Agadir    |35   |4       |0.1143    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Casablanca|101  |13      |0.1287    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Fes       |36   |2       |0.0556    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Kenitra   |24   |4       |0.1667    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Marrakech |40   |8       |0.2       |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:06:12] gold_tumbling  batch=7    lignes=1177  debit=92 l/s duree=12790 ms watermark=2026-12-08T09:54:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 5372, '1': 5138, '0': 5328}}
+[10:06:13] gold_sliding   batch=7    lignes=1177  debit=91 l/s duree=12957 ms watermark=2026-12-08T09:54:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 5372, '1': 5138, '0': 5328}}
+[10:06:31] silver         batch=15   lignes=582   debit=331 l/s duree=1760 ms watermark=2026-12-08T09:55:59.000Z ecartees_watermark=11 offsets={'transactions': {'2': 5592, '1': 5307, '0': 5522}}
+[10:07:03] silver         batch=16   lignes=689   debit=200 l/s duree=3449 ms watermark=2026-12-08T09:56:29.000Z ecartees_watermark=13 offsets={'transactions': {'2': 5815, '1': 5536, '0': 5759}}
+[10:07:08] gold_sessions  batch=8    lignes=1272  debit=160 l/s duree=7948 ms watermark=2026-12-08T09:55:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 5815, '1': 5536, '0': 5759}}
+[GOLD tumbling] batch=8 : 19 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=8 : 31 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |552          |189            |158         |31         |56852.8          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|2353         |799            |685         |114        |303363.46        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |799          |273            |236         |37         |93116.54         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |480          |167            |136         |31         |57104.39         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |863          |286            |237         |49         |132101.36        |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Agadir    |57   |10      |0.1754    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Casablanca|214  |28      |0.1308    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Fes       |82   |6       |0.0732    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Kenitra   |39   |5       |0.1282    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Marrakech |82   |15      |0.1829    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:07:12] gold_tumbling  batch=8    lignes=1272  debit=110 l/s duree=11608 ms watermark=2026-12-08T09:55:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 5815, '1': 5536, '0': 5759}}
+[10:07:12] gold_sliding   batch=8    lignes=1272  debit=104 l/s duree=12224 ms watermark=2026-12-08T09:55:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 5815, '1': 5536, '0': 5759}}
+[10:07:31] silver         batch=17   lignes=604   debit=431 l/s duree=1402 ms watermark=2026-12-08T09:56:59.000Z ecartees_watermark=11 offsets={'transactions': {'2': 6017, '1': 5719, '0': 5978}}
+[10:08:02] silver         batch=18   lignes=637   debit=264 l/s duree=2416 ms watermark=2026-12-08T09:57:29.000Z ecartees_watermark=12 offsets={'transactions': {'2': 6255, '1': 5897, '0': 6199}}
+[10:08:07] gold_sessions  batch=9    lignes=1241  debit=185 l/s duree=6718 ms watermark=2026-12-08T09:56:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 6255, '1': 5897, '0': 6199}}
+[GOLD tumbling] batch=9 : 19 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=9 : 32 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |629          |216            |181         |35         |74815.43         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|2673         |911            |785         |126        |344133.75        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |905          |310            |267         |43         |115011.65        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |565          |193            |159         |34         |66411.3          |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |993          |331            |266         |65         |143031.01        |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Agadir    |84   |14      |0.1667    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Casablanca|325  |40      |0.1231    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Fes       |119  |12      |0.1008    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Kenitra   |64   |8       |0.125     |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Marrakech |126  |31      |0.246     |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:08:09] gold_tumbling  batch=9    lignes=1241  debit=129 l/s duree=9638 ms watermark=2026-12-08T09:56:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 6255, '1': 5897, '0': 6199}}
+[10:08:10] gold_sliding   batch=9    lignes=1241  debit=126 l/s duree=9833 ms watermark=2026-12-08T09:56:59.000Z ecartees_watermark=20 offsets={'transactions': {'2': 6255, '1': 5897, '0': 6199}}
+[10:08:31] silver         batch=19   lignes=585   debit=316 l/s duree=1853 ms watermark=2026-12-08T09:57:59.000Z ecartees_watermark=3 offsets={'transactions': {'2': 6450, '1': 6087, '0': 6399}}
+[10:09:02] silver         batch=20   lignes=656   debit=259 l/s duree=2533 ms watermark=2026-12-08T09:58:29.000Z ecartees_watermark=9 offsets={'transactions': {'2': 6668, '1': 6302, '0': 6622}}
+[10:09:09] gold_sessions  batch=10   lignes=1241  debit=130 l/s duree=9558 ms watermark=2026-12-08T09:57:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 6668, '1': 6302, '0': 6622}}
+[GOLD tumbling] batch=10 : 16 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |719          |245            |205         |40         |86610.36         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|2989         |1015           |869         |146        |393842.57        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |1032         |349            |301         |48         |132477.47        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |631          |218            |179         |39         |72864.78         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |1091         |365            |294         |71         |157266.3         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:09:13] gold_tumbling  batch=10   lignes=1240  debit=92 l/s duree=13473 ms watermark=2026-12-08T09:57:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 6668, '1': 6302, '0': 6621}}
+[GOLD sliding] batch=10 : 31 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Agadir    |113  |19      |0.1681    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Casablanca|427  |60      |0.1405    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Fes       |158  |17      |0.1076    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Kenitra   |88   |13      |0.1477    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Marrakech |160  |37      |0.2313    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:09:14] gold_sliding   batch=10   lignes=1240  debit=87 l/s duree=14299 ms watermark=2026-12-08T09:57:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 6668, '1': 6302, '0': 6621}}
+[10:09:31] silver         batch=21   lignes=602   debit=467 l/s duree=1290 ms watermark=2026-12-08T09:58:59.000Z ecartees_watermark=11 offsets={'transactions': {'2': 6873, '1': 6473, '0': 6848}}
+[10:10:02] silver         batch=22   lignes=579   debit=263 l/s duree=2198 ms watermark=2026-12-08T09:59:29.000Z ecartees_watermark=15 offsets={'transactions': {'2': 7103, '1': 6653, '0': 7017}}
+[10:10:06] gold_sessions  batch=11   lignes=1181  debit=186 l/s duree=6363 ms watermark=2026-12-08T09:58:59.000Z ecartees_watermark=19 offsets={'transactions': {'2': 7103, '1': 6653, '0': 7017}}
+[GOLD tumbling] batch=11 : 17 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=11 : 26 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Agadir    |786          |268            |225         |43         |90713.01         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Casablanca|3337         |1134           |969         |165        |452192.96        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Fes       |1123         |382            |327         |55         |142924.81        |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Kenitra   |688          |238            |192         |46         |75599.57         |
+|2026-12-08 10:00:00|2026-12-08 10:10:00|Marrakech |1252         |420            |340         |80         |177363.9         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Agadir    |136  |22      |0.1618    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Casablanca|545  |79      |0.145     |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Fes       |191  |24      |0.1257    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Kenitra   |108  |20      |0.1852    |
+|2026-12-08 10:05:00|2026-12-08 10:15:00|Marrakech |214  |45      |0.2103    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:10:10] gold_tumbling  batch=11   lignes=1182  debit=115 l/s duree=10301 ms watermark=2026-12-08T09:58:59.000Z ecartees_watermark=19 offsets={'transactions': {'2': 7103, '1': 6653, '0': 7017}}
+[10:10:10] gold_sliding   batch=11   lignes=1182  debit=112 l/s duree=10575 ms watermark=2026-12-08T09:58:59.000Z ecartees_watermark=19 offsets={'transactions': {'2': 7103, '1': 6653, '0': 7017}}
+[10:10:31] silver         batch=23   lignes=618   debit=599 l/s duree=1031 ms watermark=2026-12-08T09:59:59.000Z ecartees_watermark=8 offsets={'transactions': {'2': 7291, '1': 6836, '0': 7264}}
+[10:11:03] silver         batch=24   lignes=591   debit=192 l/s duree=3076 ms watermark=2026-12-08T10:00:29.000Z ecartees_watermark=5 offsets={'transactions': {'2': 7485, '1': 7042, '0': 7455}}
+[10:11:06] gold_sessions  batch=12   lignes=1209  debit=203 l/s duree=5953 ms watermark=2026-12-08T09:59:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 7485, '1': 7042, '0': 7455}}
+[GOLD tumbling] batch=12 : 21 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=12 : 32 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |56           |21             |16          |5          |3205.79          |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|358          |124            |104         |20         |39983.89         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |101          |33             |29          |4          |11479.63         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |61           |21             |18          |3          |5590.74          |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |112          |40             |33          |7          |20248.45         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |21   |5       |0.2381    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|124  |20      |0.1613    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |33   |4       |0.1212    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |21   |3       |0.1429    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |40   |7       |0.175     |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:11:09] gold_tumbling  batch=12   lignes=1209  debit=131 l/s duree=9217 ms watermark=2026-12-08T09:59:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 7485, '1': 7042, '0': 7455}}
+[10:11:09] gold_sliding   batch=12   lignes=1209  debit=128 l/s duree=9465 ms watermark=2026-12-08T09:59:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 7485, '1': 7042, '0': 7455}}
+[10:11:31] silver         batch=25   lignes=609   debit=569 l/s duree=1071 ms watermark=2026-12-08T10:00:59.000Z ecartees_watermark=10 offsets={'transactions': {'2': 7707, '1': 7212, '0': 7672}}
+[10:12:03] silver         batch=26   lignes=601   debit=173 l/s duree=3477 ms watermark=2026-12-08T10:01:29.000Z ecartees_watermark=8 offsets={'transactions': {'2': 7901, '1': 7422, '0': 7869}}
+[10:12:06] gold_sessions  batch=13   lignes=1210  debit=186 l/s duree=6511 ms watermark=2026-12-08T10:00:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 7901, '1': 7422, '0': 7869}}
+[GOLD tumbling] batch=13 : 18 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=13 : 33 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |116          |41             |29          |12         |5890.7           |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|721          |251            |209         |42         |100933.52        |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |191          |64             |54          |10         |20898.38         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |113          |38             |31          |7          |8500.7           |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |212          |75             |64          |11         |39731.78         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |41   |12      |0.2927    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|251  |42      |0.1673    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |64   |10      |0.1563    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |38   |7       |0.1842    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |75   |11      |0.1467    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:12:10] gold_tumbling  batch=13   lignes=1210  debit=115 l/s duree=10491 ms watermark=2026-12-08T10:00:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 7901, '1': 7422, '0': 7869}}
+[10:12:10] gold_sliding   batch=13   lignes=1210  debit=113 l/s duree=10719 ms watermark=2026-12-08T10:00:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 7901, '1': 7422, '0': 7869}}
+[10:12:31] silver         batch=27   lignes=608   debit=363 l/s duree=1673 ms watermark=2026-12-08T10:01:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 8068, '1': 7623, '0': 8109}}
+[10:13:02] silver         batch=28   lignes=613   debit=263 l/s duree=2328 ms watermark=2026-12-08T10:02:29.000Z ecartees_watermark=9 offsets={'transactions': {'2': 8260, '1': 7847, '0': 8306}}
+[10:13:05] gold_sessions  batch=14   lignes=1221  debit=216 l/s duree=5661 ms watermark=2026-12-08T10:01:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 8260, '1': 7847, '0': 8306}}
+[GOLD tumbling] batch=14 : 19 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
+[GOLD sliding] batch=14 : 31 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |206          |71             |53          |18         |10882.59         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|1010         |352            |295         |57         |134941.87        |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |294          |99             |84          |15         |32828.45         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |193          |67             |51          |16         |20275.47         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |326          |114            |99          |15         |55548.49         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[10:13:08] gold_tumbling  batch=14   lignes=1221  debit=143 l/s duree=8534 ms watermark=2026-12-08T10:01:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 8260, '1': 7847, '0': 8306}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |71   |18      |0.2535    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|352  |57      |0.1619    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |99   |15      |0.1515    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |67   |16      |0.2388    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |114  |15      |0.1316    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:13:08] gold_sliding   batch=14   lignes=1221  debit=139 l/s duree=8812 ms watermark=2026-12-08T10:01:59.000Z ecartees_watermark=15 offsets={'transactions': {'2': 8260, '1': 7847, '0': 8306}}
+[10:13:32] silver         batch=29   lignes=443   debit=206 l/s duree=2152 ms watermark=2026-12-08T10:02:59.000Z ecartees_watermark=7 offsets={'transactions': {'2': 8419, '1': 7986, '0': 8451}}
+[10:14:04] silver         batch=30   lignes=590   debit=138 l/s duree=4261 ms watermark=2026-12-08T10:03:29.000Z ecartees_watermark=6 offsets={'transactions': {'2': 8653, '1': 8133, '0': 8660}}
+[10:14:15] gold_sessions  batch=15   lignes=1035  debit=71 l/s duree=14532 ms watermark=2026-12-08T10:02:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 8655, '1': 8133, '0': 8660}}
+[GOLD tumbling] batch=15 : 17 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |263          |90             |66          |24         |14651.15         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|1295         |448            |369         |79         |159439.47        |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |383          |131            |110         |21         |40452.83         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |253          |88             |71          |17         |30798.06         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |453          |157            |135         |22         |74414.78         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[GOLD sliding] batch=15 : 26 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
+[10:14:20] gold_tumbling  batch=15   lignes=1033  debit=51 l/s duree=20062 ms watermark=2026-12-08T10:02:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 8653, '1': 8133, '0': 8660}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |90   |24      |0.2667    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|448  |79      |0.1763    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |131  |21      |0.1603    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |88   |17      |0.1932    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |158  |23      |0.1456    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:14:21] gold_sliding   batch=15   lignes=1035  debit=50 l/s duree=20703 ms watermark=2026-12-08T10:02:59.000Z ecartees_watermark=12 offsets={'transactions': {'2': 8655, '1': 8133, '0': 8660}}
+[10:14:36] silver         batch=31   lignes=609   debit=92 l/s duree=6645 ms watermark=2026-12-08T10:03:59.000Z ecartees_watermark=9 offsets={'transactions': {'2': 8859, '1': 8334, '0': 8862}}
+[10:15:03] silver         batch=32   lignes=531   debit=139 l/s duree=3820 ms watermark=2026-12-08T10:04:29.000Z ecartees_watermark=10 offsets={'transactions': {'2': 9051, '1': 8488, '0': 9047}}
+[10:15:09] gold_sessions  batch=16   lignes=1138  debit=123 l/s duree=9266 ms watermark=2026-12-08T10:04:00.000Z ecartees_watermark=18 offsets={'transactions': {'2': 9051, '1': 8488, '0': 9047}}
+[GOLD tumbling] batch=16 : 17 lignes fusionnées dans s3a://lake/gold/kpi_city_10min/
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|window_start       |window_end         |city      |nb_evenements|nb_transactions|nb_completed|nb_rejected|montant_total_mad|
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |340          |117            |90          |27         |22263.14         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|1603         |558            |459         |99         |194164.17        |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |483          |167            |137         |30         |52519.85         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |320          |112            |88          |24         |36738.84         |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |579          |199            |172         |27         |87385.41         |
++-------------------+-------------------+----------+-------------+---------------+------------+-----------+-----------------+
+only showing top 5 rows
+
+[GOLD sliding] batch=16 : 26 lignes fusionnées dans s3a://lake/gold/rejection_rate_sliding/
+[10:15:12] gold_tumbling  batch=16   lignes=1140  debit=91 l/s duree=12510 ms watermark=2026-12-08T10:03:59.000Z ecartees_watermark=18 offsets={'transactions': {'2': 9051, '1': 8488, '0': 9047}}
++-------------------+-------------------+----------+-----+--------+----------+
+|window_start       |window_end         |city      |total|rejected|taux_rejet|
++-------------------+-------------------+----------+-----+--------+----------+
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Agadir    |117  |27      |0.2308    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Casablanca|558  |99      |0.1774    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Fes       |167  |30      |0.1796    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Kenitra   |112  |24      |0.2143    |
+|2026-12-08 10:10:00|2026-12-08 10:20:00|Marrakech |199  |27      |0.1357    |
++-------------------+-------------------+----------+-----+--------+----------+
+only showing top 5 rows
+
+[10:15:13] gold_sliding   batch=16   lignes=1138  debit=88 l/s duree=12872 ms watermark=2026-12-08T10:04:00.000Z ecartees_watermark=18 offsets={'transactions': {'2': 9051, '1': 8488, '0': 9047}}
+
+Arrêt demandé : fin des micro-batches en cours puis arrêt (le checkpoint est conservé)…
+  requête silver arrêtée
+[MONITOR] arrêt 42c1f2cc-2a63-4637-b5b3-f0660b99fda2 exception=None
+  requête gold_tumbling arrêtée
+[MONITOR] arrêt 175cdb31-632a-4e72-80fb-c0452da3751b exception=None
+  requête gold_sliding arrêtée
+[MONITOR] arrêt b463f9e5-7489-4db2-91c6-1820020cac1e exception=None
+  requête gold_sessions arrêtée
+[MONITOR] arrêt a3b83730-f22e-41ca-8772-920d03d7bd94 exception=None

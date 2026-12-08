@@ -1,0 +1,20 @@
+$ mc ls --recursive local/lake/bronze/transactions_raw/ | head -15
+[2026-12-08 09:54:28 UTC]   222B STANDARD _spark_metadata/0
+[2026-12-08 09:54:36 UTC]   665B STANDARD _spark_metadata/1
+[2026-12-08 09:55:01 UTC]   665B STANDARD _spark_metadata/2
+[2026-12-08 09:55:33 UTC]   665B STANDARD _spark_metadata/3
+[2026-12-08 09:56:02 UTC]   665B STANDARD _spark_metadata/4
+[2026-12-08 09:56:31 UTC]   665B STANDARD _spark_metadata/5
+[2026-12-08 09:57:01 UTC]   665B STANDARD _spark_metadata/6
+[2026-12-08 09:57:31 UTC]   665B STANDARD _spark_metadata/7
+[2026-12-08 09:57:31 UTC]  60KiB STANDARD part-00000-2fed20cf-920d-4984-9435-faa36c44f614-c000.json
+[2026-12-08 09:54:27 UTC] 1.5KiB STANDARD part-00000-3d038e0b-c6ff-46cc-9d09-ac3be0efa59f-c000.json
+[2026-12-08 09:56:01 UTC]  69KiB STANDARD part-00000-7969b20c-4c06-4563-9268-eebd3dfd59c6-c000.json
+[2026-12-08 09:55:01 UTC]  77KiB STANDARD part-00000-92e7b3f7-c965-470b-914d-c8674366ce94-c000.json
+[2026-12-08 09:56:31 UTC]  84KiB STANDARD part-00000-c5189290-221c-4311-b819-205b5370f8f7-c000.json
+[2026-12-08 09:54:31 UTC]  17KiB STANDARD part-00000-cfb263b4-c8ea-47a8-9aa1-d51e927fde12-c000.json
+[2026-12-08 09:55:31 UTC]  74KiB STANDARD part-00000-d4a53b42-312a-46a1-8836-6ea1231eeb80-c000.json
+...
+nombre de fichiers JSON : 22
+$ mc cat (1 ligne)
+{"key":"TX-00001676","value":"{\"tx_id\": \"TX-00001676\", \"type\": \"P2M\", \"payer_wallet\": \"W-10351\", \"payee_id\": \"M-001\", \"device_id\": \"D-fe6d44\", \"city\": \"Tanger\", \"channel\": \"APP\", \"status\": \"AUTHORIZED\", \"amount_mad\": 106.83, \"event_time\": \"2026-12-08T09:57:00Z\"}","topic":"transactions","partition":0,"offset":1661,"timestamp":"2026-12-08T09:57:00.425Z"}

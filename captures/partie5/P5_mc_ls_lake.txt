@@ -1,0 +1,59 @@
+PS C:\sahlpay> docker run --rm --network sahlpay_default --entrypoint /bin/bash heyvaldemar/minio-client:2025.8.13 -c "mc alias set local http://minio:9000 minioadmin minioadmin; mc ls --recursive local/lake/"
+# 5566 objets au total (listing complet : P5_mc_ls_lake_full.txt). Extrait : 2 objets par dossier.
+[2026-11-24 16:39:54 UTC]  11MiB STANDARD bronze/history/transactions_history.jsonl
+[2026-11-24 17:12:08 UTC]     0B STANDARD bronze/history_x20/_SUCCESS
+[2026-11-24 17:12:04 UTC]  28MiB STANDARD bronze/history_x20/part-00000-96e6869b-ec4c-43cc-94d9-065b97747114-c000.txt
+[2026-12-08 09:54:28 UTC]   222B STANDARD bronze/transactions_raw/_spark_metadata/0
+[2026-12-08 09:54:36 UTC]   665B STANDARD bronze/transactions_raw/_spark_metadata/1
+[2026-12-08 09:57:31 UTC]  60KiB STANDARD bronze/transactions_raw/part-00000-2fed20cf-920d-4984-9435-faa36c44f614-c000.json
+[2026-12-08 09:54:27 UTC] 1.5KiB STANDARD bronze/transactions_raw/part-00000-3d038e0b-c6ff-46cc-9d09-ac3be0efa59f-c000.json
+[2026-12-08 09:54:29 UTC]    29B STANDARD checkpoints/bronze_raw/commits/0
+[2026-12-08 09:54:36 UTC]    29B STANDARD checkpoints/bronze_raw/commits/1
+[2026-12-08 09:59:57 UTC]    41B STANDARD checkpoints/gold_device_sessions/commits/0
+[2026-12-08 10:00:21 UTC]    41B STANDARD checkpoints/gold_device_sessions/commits/1
+[2026-12-08 10:00:03 UTC]    41B STANDARD checkpoints/gold_kpi_city_10min/commits/0
+[2026-12-08 10:00:34 UTC]    41B STANDARD checkpoints/gold_kpi_city_10min/commits/1
+[2026-12-08 10:00:00 UTC]    41B STANDARD checkpoints/gold_rejection_rate_sliding/commits/0
+[2026-12-08 10:00:35 UTC]    41B STANDARD checkpoints/gold_rejection_rate_sliding/commits/1
+[2026-12-08 09:59:57 UTC]    41B STANDARD checkpoints/silver/commits/0
+[2026-12-08 10:00:04 UTC]    41B STANDARD checkpoints/silver/commits/1
+[2026-12-08 09:59:51 UTC] 1.4KiB STANDARD gold/device_sessions/_delta_log/00000000000000000000.json
+[2026-12-08 10:00:17 UTC] 3.5KiB STANDARD gold/device_sessions/_delta_log/00000000000000000001.json
+[2026-12-08 10:05:05 UTC] 2.3KiB STANDARD gold/device_sessions/part-00000-0daccca0-67b8-4746-a161-af72b9af148e-c000.snappy.parquet
+[2026-12-08 10:59:17 UTC] 3.3KiB STANDARD gold/device_sessions/part-00000-0edbd1c2-8ea0-4e0b-89a4-5834e7c432da-c000.snappy.parquet
+[2026-12-08 09:59:58 UTC] 4.6KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000000.json
+[2026-12-08 10:00:31 UTC] 5.3KiB STANDARD gold/kpi_city_10min/_delta_log/00000000000000000001.json
+[2026-12-08 11:04:17 UTC] 3.1KiB STANDARD gold/kpi_city_10min/part-00000-04fc2b00-66a1-4e5c-911d-ceb2e0c4b97e-c000.snappy.parquet
+[2026-12-08 10:20:10 UTC] 2.7KiB STANDARD gold/kpi_city_10min/part-00000-06c7d542-8e3b-45af-8fde-2c18da02c3b8-c000.snappy.parquet
+[2026-12-08 09:59:57 UTC] 3.7KiB STANDARD gold/rejection_rate_sliding/_delta_log/00000000000000000000.json
+[2026-12-08 10:00:31 UTC] 4.6KiB STANDARD gold/rejection_rate_sliding/_delta_log/00000000000000000001.json
+[2026-12-08 10:00:31 UTC] 2.1KiB STANDARD gold/rejection_rate_sliding/part-00000-053c14a2-8401-4883-8c9d-2a38715cbe53-c000.snappy.parquet
+[2026-12-08 11:00:22 UTC] 2.7KiB STANDARD gold/rejection_rate_sliding/part-00000-0a229388-b735-4162-af58-6beddb7d8bd8-c000.snappy.parquet
+[2026-11-24 16:39:55 UTC]  43KiB STANDARD ref/merchants/merchants.json
+[2026-12-08 09:59:56 UTC]  10KiB STANDARD silver/transactions_clean/_spark_metadata/0
+[2026-12-08 10:00:04 UTC]  10KiB STANDARD silver/transactions_clean/_spark_metadata/1
+[2026-12-08 11:07:31 UTC] 5.2KiB STANDARD silver/transactions_clean/city=Agadir/date=2026-12-08/part-00000-0300c5ec-cdf1-41ee-a8dc-58fe74deb01a.c000.snappy.parquet
+[2026-12-08 10:56:04 UTC] 5.4KiB STANDARD silver/transactions_clean/city=Agadir/date=2026-12-08/part-00000-049e24fb-2ad6-44fd-9e50-33953d6c252b.c000.snappy.parquet
+[2026-11-24 17:04:12 UTC]     0B STANDARD silver/transactions_history/_SUCCESS
+[2026-11-24 17:04:10 UTC]  37KiB STANDARD silver/transactions_history/city=Agadir/part-00000-889116bb-76e2-455e-b245-7692424af7b8.c000.snappy.parquet
+[2026-11-24 17:04:11 UTC]  52KiB STANDARD silver/transactions_history/city=Agadir/part-00001-889116bb-76e2-455e-b245-7692424af7b8.c000.snappy.parquet
+[2026-11-24 17:12:30 UTC]     0B STANDARD silver/transactions_history_x20/_SUCCESS
+[2026-11-24 17:12:26 UTC] 243KiB STANDARD silver/transactions_history_x20/city=Agadir/part-00000-fce84328-190a-46b8-a0ee-a8270c345226.c000.snappy.parquet
+[2026-11-24 17:12:27 UTC] 242KiB STANDARD silver/transactions_history_x20/city=Agadir/part-00001-fce84328-190a-46b8-a0ee-a8270c345226.c000.snappy.parquet
+
+# Nombre d'objets par dossier :
+      1 bronze/history
+      9 bronze/history_x20
+     30 bronze/transactions_raw
+     18 checkpoints/bronze_raw
+    418 checkpoints/gold_device_sessions
+    408 checkpoints/gold_kpi_city_10min
+    408 checkpoints/gold_rejection_rate_sliding
+    489 checkpoints/silver
+    197 gold/device_sessions
+    195 gold/kpi_city_10min
+    195 gold/rejection_rate_sliding
+      1 ref/merchants
+   3135 silver/transactions_clean
+     21 silver/transactions_history
+     41 silver/transactions_history_x20

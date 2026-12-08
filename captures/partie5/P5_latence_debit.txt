@@ -1,0 +1,9 @@
+# Latence (quantiles sur Silver) et débit par requête (listener StreamingQueryListener -> logs/partie5_progress.log)
+latence_ingestion_s    médiane=    96.4  p95=   288.5  p99=  1654.1
+retard_metier_s        médiane=     0.0  p95=  1443.0  p99=  2256.0
+               batches  lignes  debit_moyen  duree_moy_ms
+requete                                                  
+gold_sessions       38   87012        168.4       59734.6
+gold_sliding        37   84695        111.1       68945.5
+gold_tumbling       37   84693        112.5       68791.4
+silver              74   87012        274.3       27675.1

@@ -1,0 +1,28 @@
+$ mc ls local/lake/checkpoints/silver/
+[2026-12-08 09:59:22 UTC]    45B STANDARD metadata
+[2026-12-08 10:52:00 UTC]     0B commits/
+[2026-12-08 10:52:00 UTC]     0B offsets/
+[2026-12-08 10:52:00 UTC]     0B sources/
+[2026-12-08 10:52:00 UTC]     0B state/
+
+$ mc ls local/lake/checkpoints/silver/offsets/ | tail -6
+[2026-12-08 10:49:30 UTC]   699B STANDARD 40
+[2026-12-08 10:50:00 UTC]   699B STANDARD 41
+[2026-12-08 10:50:35 UTC]   699B STANDARD 42
+[2026-12-08 10:51:00 UTC]   699B STANDARD 43
+[2026-12-08 10:51:30 UTC]   699B STANDARD 44
+[2026-12-08 10:52:00 UTC]   699B STANDARD 45
+
+$ mc cat local/lake/checkpoints/silver/offsets/32   (dernier batch avant l arret)
+v1
+{"batchWatermarkMs":1796724269000,"batchTimestampMs":1796724900012,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"transactions":{"2":9051,"1":8488,"0":9047}}
+
+$ mc cat local/lake/checkpoints/silver/offsets/33   (1er batch apres redemarrage)
+v1
+{"batchWatermarkMs":1796724299000,"batchTimestampMs":1796725149796,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"transactions":{"2":10065,"1":9469,"0":10051}}
+
+$ mc cat local/lake/checkpoints/silver/commits/33
+v1
+{"nextBatchWatermarkMs":1796724458000}

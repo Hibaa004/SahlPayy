@@ -1,0 +1,57 @@
+# partie5_controle.ipynb : couche Silver (Parquet partitionné city/date), dédoublonnage et enrichissement
+root
+ |-- tx_id: string (nullable = true)
+ |-- type: string (nullable = true)
+ |-- payer_wallet: string (nullable = true)
+ |-- payee_id: string (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- channel: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- amount_mad: double (nullable = true)
+ |-- event_time: timestamp (nullable = true)
+ |-- kafka_ts: timestamp (nullable = true)
+ |-- merchant_name: string (nullable = true)
+ |-- merchant_category: string (nullable = true)
+ |-- merchant_lat: double (nullable = true)
+ |-- merchant_lon: double (nullable = true)
+ |-- amount_band: string (nullable = false)
+ |-- processing_ts: timestamp (nullable = false)
+ |-- city: string (nullable = true)
+ |-- date: date (nullable = true)
+
+Lignes Silver : 75993 | couples (tx_id, status) en double : 0
++----------+----------+-----+
+|      city|      date|count|
++----------+----------+-----+
+|    Agadir|2026-12-08| 5027|
+|Casablanca|2026-12-08|22003|
+|       Fes|2026-12-08| 7128|
+|   Kenitra|2026-12-08| 4372|
+| Marrakech|2026-12-08| 7763|
+|    Meknes|2026-12-08| 3613|
+|     Oujda|2026-12-08| 2173|
+|     Rabat|2026-12-08|11498|
+|    Tanger|2026-12-08|10231|
+|   Tetouan|2026-12-08| 2185|
++----------+----------+-----+
+
++-----------------+-----+
+|merchant_category|count|
++-----------------+-----+
+|         epicerie|11231|
+|        carburant| 9897|
+|        vetements| 6743|
+|        pharmacie| 6161|
+|     restauration| 6079|
+|        transport| 5395|
+|          telecom| 5108|
+|       e-commerce| 4960|
++-----------------+-----+
+
++-----------+-----+
+|amount_band|count|
++-----------+-----+
+|      eleve| 2810|
+|      micro|11204|
+|   standard|61979|
++-----------+-----+

@@ -1,0 +1,22 @@
+# Métriques pour le tableau de bord conformité : s3a://lake/gold/graph_analysis/dashboard_metrics/
++------------------------------+-------+--------------------------+
+|metrique                      |valeur |calcule_le                |
++------------------------------+-------+--------------------------+
+|nb_sommets_wallet             |1122.0 |2026-12-08 11:19:12.022868|
+|nb_sommets_device             |1268.0 |2026-12-08 11:19:12.022868|
+|nb_sommets_merchant           |300.0  |2026-12-08 11:19:12.022868|
+|nb_aretes                     |24447.0|2026-12-08 11:19:12.022868|
+|comptes_par_appareil_max      |25.0   |2026-12-08 11:19:12.022868|
+|comptes_par_appareil_p99      |1.0    |2026-12-08 11:19:12.022868|
+|nb_appareils_partages_suspects|1.0    |2026-12-08 11:19:12.022868|
+|nb_collecteurs_suspects       |2.0    |2026-12-08 11:19:12.022868|
+|nb_cycles                     |5.0    |2026-12-08 11:19:12.022868|
+|nb_composantes_isolees        |7.0    |2026-12-08 11:19:12.022868|
+|emetteurs_top_collecteur      |40.0   |2026-12-08 11:19:12.022868|
+|precision_shared_device       |1.0    |2026-12-08 11:19:12.022868|
+|precision_collector           |1.0    |2026-12-08 11:19:12.022868|
+|precision_collector_degré_seul|0.286  |2026-12-08 11:19:12.022868|
+|precision_cycle               |1.0    |2026-12-08 11:19:12.022868|
+|precision_cycle_tout_triangle |0.08   |2026-12-08 11:19:12.022868|
+|precision_isolated_component  |1.0    |2026-12-08 11:19:12.022868|
++------------------------------+-------+--------------------------+

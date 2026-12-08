@@ -1,0 +1,2264 @@
+https://repos.spark-packages.org added as a remote repository with the name: repo-1
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-242c920a-0093-4d76-8626-193be07612fc;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 in central
+	found org.apache.kafka#kafka-clients;3.4.1 in central
+	found org.lz4#lz4-java;1.8.0 in central
+	found org.xerial.snappy#snappy-java;1.1.10.3 in central
+	found org.slf4j#slf4j-api;2.0.7 in central
+	found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+	found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+	found commons-logging#commons-logging;1.1.3 in central
+	found com.google.code.findbugs#jsr305;3.0.0 in central
+	found org.apache.commons#commons-pool2;2.11.1 in central
+	found io.delta#delta-spark_2.12;3.2.0 in central
+	found io.delta#delta-storage;3.2.0 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 452ms :: artifacts dl 13ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+	commons-logging#commons-logging;1.1.3 from central in [default]
+	io.delta#delta-spark_2.12;3.2.0 from central in [default]
+	io.delta#delta-storage;3.2.0 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	org.apache.commons#commons-pool2;2.11.1 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+	org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+	org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+	org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.1 from central in [default]
+	org.lz4#lz4-java;1.8.0 from central in [default]
+	org.slf4j#slf4j-api;2.0.7 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	org.xerial.snappy#snappy-java;1.1.10.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   17  |   0   |   0   |   0   ||   17  |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-242c920a-0093-4d76-8626-193be07612fc
+	confs: [default]
+	0 artifacts copied, 17 already retrieved (0kB/9ms)
+26/12/08 09:53:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/08 09:53:25 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-e252ca52-b57b-4fd9-808b-54ff032b753b. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/08 09:53:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:53:27 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/12/08 09:53:28 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:54:14 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:54:19 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-3f380662-8c01-4d99-a96f-e2004d633609. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/08 09:54:19 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:54:19 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:54:19 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:54:19 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-43325b01-3b28-466a-ab9f-513aca1bcf1b. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/08 09:54:19 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:54:20 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+26/12/08 09:54:20 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-109366a2-d6b1-46a3-9bac-83cde715acf2. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/12/08 09:54:20 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/08 09:54:20 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+Requêtes actives : ['late_events', 'city_status', 'raw_console', 'bronze_raw', 'watermark_demo']
+-------------------------------------------
+Batch: 0
+-------------------------------------------
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-----+------+----+----------+--------+--------+
+|tx_id|status|city|event_time|kafka_ts|retard_s|
++-----+------+----+----------+--------+--------+
++-----+------+----+----------+--------+--------+
+
++-----------+----+------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city  |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000378|P2P |Fes   |AUTHORIZED|93.85     |2026-12-08 09:53:29|2026-12-08 09:53:29.929|0       |2        |370   |
+|TX-00000400|P2M |Rabat |INITIATED |926.79    |2026-12-08 09:53:29|2026-12-08 09:53:29.731|0       |1        |391   |
+|TX-00000388|P2P |Agadir|AUTHORIZED|193.34    |2026-12-08 09:53:29|2026-12-08 09:53:29.731|0       |1        |392   |
+|TX-00000401|P2M |Tanger|INITIATED |104.51    |2026-12-08 09:53:29|2026-12-08 09:53:29.766|0       |1        |393   |
+|TX-00000402|P2M |Tanger|INITIATED |99.24     |2026-12-08 09:53:29|2026-12-08 09:53:29.833|0       |1        |394   |
++-----------+----+------+----------+----------+-------------------+-----------------------+--------+---------+------+
+
+26/12/08 09:54:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 60594 milliseconds
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++-------------------+-------------------+---------+-----+
+|debut              |fin                |city     |count|
++-------------------+-------------------+---------+-----+
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech|1    |
++-------------------+-------------------+---------+-----+
+
+26/12/08 09:54:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 10689 milliseconds
+-------------------------------------------
+Batch: 1
+-------------------------------------------
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+------+-----+
+|city|status|count|
++----+------+-----+
++----+------+-----+
+
+26/12/08 09:54:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 10000 milliseconds, but spent 12566 milliseconds
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000379|P2M |Casablanca|AUTHORIZED|19.43     |2026-12-08 09:53:30|2026-12-08 09:53:30.372|0       |0        |363   |
+|TX-00000376|P2M |Marrakech |AUTHORIZED|23.86     |2026-12-08 09:53:30|2026-12-08 09:53:30.563|0       |0        |364   |
+|TX-00000375|P2M |Casablanca|COMPLETED |813.3     |2026-12-08 09:53:30|2026-12-08 09:53:30.915|0       |0        |365   |
+|TX-00000382|P2P |Fes       |AUTHORIZED|110.33    |2026-12-08 09:53:30|2026-12-08 09:53:30.988|0       |0        |366   |
+|TX-00000413|P2M |Casablanca|INITIATED |32.15     |2026-12-08 09:53:31|2026-12-08 09:53:31.035|0       |0        |367   |
+|TX-00000398|P2M |Rabat     |AUTHORIZED|95.63     |2026-12-08 09:53:31|2026-12-08 09:53:31.203|0       |0        |368   |
+|TX-00000394|P2P |Rabat     |AUTHORIZED|328.66    |2026-12-08 09:53:31|2026-12-08 09:53:31.208|0       |0        |369   |
+|TX-00000414|P2M |Casablanca|INITIATED |16.16     |2026-12-08 09:53:31|2026-12-08 09:53:31.262|0       |0        |370   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
+[WATERMARK] batch=0 lignes=1 max_event_time=2026-12-08T09:54:20.000Z watermark=1970-01-01T00:00:00.000Z lignes_ecartees_par_watermark=0 etat=1
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00000730|AUTHORIZED|Rabat     |2026-12-08 09:42:45|2026-12-08 09:54:27.67 |702     |
+|TX-00000735|COMPLETED |Marrakech |2026-12-08 09:40:58|2026-12-08 09:54:29.764|811     |
+|TX-00000727|AUTHORIZED|Kenitra   |2026-12-08 09:41:20|2026-12-08 09:54:26.338|786     |
+|TX-00000738|AUTHORIZED|Casablanca|2026-12-08 09:44:24|2026-12-08 09:54:27.263|603     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-----------+----+---------+---------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city     |status   |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+---------+---------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000699|P2M |Agadir   |COMPLETED|22.17     |2026-12-08 09:54:22|2026-12-08 09:54:22.165|0       |0        |648   |
+|TX-00000729|P2M |Rabat    |INITIATED|421.23    |2026-12-08 09:54:23|2026-12-08 09:54:23.137|0       |0        |649   |
+|TX-00000730|P2P |Rabat    |INITIATED|288.35    |2026-12-08 09:54:23|2026-12-08 09:54:23.223|0       |0        |650   |
+|TX-00000731|P2P |Meknes   |INITIATED|247.61    |2026-12-08 09:54:23|2026-12-08 09:54:23.287|0       |0        |651   |
+|TX-00000734|P2M |Tanger   |INITIATED|372.65    |2026-12-08 09:54:23|2026-12-08 09:54:23.423|0       |0        |652   |
+|TX-00000697|P2P |Agadir   |COMPLETED|215.42    |2026-12-08 09:54:24|2026-12-08 09:54:24.07 |0       |0        |653   |
+|TX-00000735|P2P |Marrakech|INITIATED|4609.75   |2026-12-08 09:54:24|2026-12-08 09:54:24.185|0       |0        |654   |
+|TX-00000706|P2M |Fes      |COMPLETED|65.22     |2026-12-08 09:54:24|2026-12-08 09:54:24.238|0       |0        |655   |
++-----------+----+---------+---------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |17   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Meknes    |1    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Kenitra   |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |6    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |11   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Agadir    |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |18   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Casablanca|1    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Marrakech |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |12   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|54   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |5    |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Agadir    |7    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |29   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |6    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Rabat     |1    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=1 lignes=171 max_event_time=2026-12-08T09:54:30.000Z watermark=2026-12-08T09:44:20.000Z lignes_ecartees_par_watermark=0 etat=17
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|    3|
+|    Agadir| COMPLETED|    5|
+|    Agadir| INITIATED|    4|
+|Casablanca|AUTHORIZED|   20|
+|Casablanca| COMPLETED|   20|
+|Casablanca| INITIATED|   24|
+|Casablanca|  REJECTED|    3|
+|       Fes|AUTHORIZED|    5|
+|       Fes| COMPLETED|    8|
+|       Fes| INITIATED|    5|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|    3|
+|   Kenitra| COMPLETED|    5|
+|   Kenitra| INITIATED|    4|
+| Marrakech|AUTHORIZED|    5|
+| Marrakech| COMPLETED|    4|
+| Marrakech| INITIATED|    5|
+|    Meknes|AUTHORIZED|    3|
+|    Meknes| COMPLETED|    4|
+|    Meknes| INITIATED|    3|
+|     Oujda|AUTHORIZED|    1|
+|     Oujda| COMPLETED|    1|
+|     Oujda| INITIATED|    3|
+|     Oujda|  REJECTED|    1|
+|     Rabat|AUTHORIZED|   12|
+|     Rabat| COMPLETED|   10|
+|     Rabat| INITIATED|   12|
+|    Tanger|AUTHORIZED|    5|
+|    Tanger| COMPLETED|    8|
+|    Tanger| INITIATED|    8|
+|    Tanger|  REJECTED|    1|
+|   Tetouan|AUTHORIZED|    2|
+|   Tetouan| COMPLETED|    2|
+|   Tetouan| INITIATED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000746|P2M |Agadir    |COMPLETED |20.69     |2026-12-08 09:54:32|2026-12-08 09:54:32.823|0       |0        |701   |
+|TX-00000787|P2P |Casablanca|INITIATED |1823.78   |2026-12-08 09:54:32|2026-12-08 09:54:32.838|0       |0        |702   |
+|TX-00000788|P2P |Casablanca|INITIATED |433.56    |2026-12-08 09:54:33|2026-12-08 09:54:33.007|0       |0        |703   |
+|TX-00000759|P2P |Casablanca|AUTHORIZED|129.32    |2026-12-08 09:54:33|2026-12-08 09:54:33.614|0       |0        |704   |
+|TX-00000779|P2M |Rabat     |AUTHORIZED|207.65    |2026-12-08 09:54:33|2026-12-08 09:54:33.618|0       |0        |705   |
+|TX-00000791|P2M |Agadir    |INITIATED |323.52    |2026-12-08 09:54:33|2026-12-08 09:54:33.659|0       |0        |706   |
+|TX-00000775|P2M |Agadir    |COMPLETED |86.41     |2026-12-08 09:54:33|2026-12-08 09:54:33.912|0       |0        |707   |
+|TX-00000778|P2P |Tanger    |AUTHORIZED|399.82    |2026-12-08 09:50:57|2026-12-08 09:54:33.938|216     |0        |708   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-----------+---------+------+-------------------+-----------------------+--------+
+|tx_id      |status   |city  |event_time         |kafka_ts               |retard_s|
++-----------+---------+------+-------------------+-----------------------+--------+
+|TX-00000767|COMPLETED|Agadir|2026-12-08 09:44:24|2026-12-08 09:54:35.158|611     |
++-----------+---------+------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |27   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |16   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |24   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |46   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |24   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Agadir    |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|108  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |2    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |10   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Agadir    |22   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |49   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Kenitra   |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |7    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=2 lignes=172 max_event_time=2026-12-08T09:54:39.000Z watermark=2026-12-08T09:44:30.000Z lignes_ecartees_par_watermark=0 etat=20
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|    7|
+|    Agadir| COMPLETED|   10|
+|    Agadir| INITIATED|    8|
+|Casablanca|AUTHORIZED|   34|
+|Casablanca| COMPLETED|   35|
+|Casablanca| INITIATED|   37|
+|Casablanca|  REJECTED|    6|
+|       Fes|AUTHORIZED|    8|
+|       Fes| COMPLETED|   11|
+|       Fes| INITIATED|    9|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|    8|
+|   Kenitra| COMPLETED|    8|
+|   Kenitra| INITIATED|    9|
+|   Kenitra|  REJECTED|    1|
+| Marrakech|AUTHORIZED|    8|
+| Marrakech| COMPLETED|    6|
+| Marrakech| INITIATED|   10|
+| Marrakech|  REJECTED|    1|
+|    Meknes|AUTHORIZED|    5|
+|    Meknes| COMPLETED|    7|
+|    Meknes| INITIATED|    6|
+|     Oujda|AUTHORIZED|    1|
+|     Oujda| COMPLETED|    1|
+|     Oujda| INITIATED|    3|
+|     Oujda|  REJECTED|    2|
+|     Rabat|AUTHORIZED|   17|
+|     Rabat| COMPLETED|   18|
+|     Rabat| INITIATED|   17|
+|    Tanger|AUTHORIZED|   13|
+|    Tanger| COMPLETED|   13|
+|    Tanger| INITIATED|   18|
+|    Tanger|  REJECTED|    2|
+|   Tetouan|AUTHORIZED|    4|
+|   Tetouan| COMPLETED|    3|
+|   Tetouan| INITIATED|    3|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00000865|INITIATED |Rabat     |2026-12-08 09:41:44|2026-12-08 09:54:43.419|779     |
+|TX-00000862|INITIATED |Marrakech |2026-12-08 09:42:38|2026-12-08 09:54:42.916|724     |
+|TX-00000878|AUTHORIZED|Casablanca|2026-12-08 09:44:07|2026-12-08 09:54:47.344|640     |
+|TX-00000821|AUTHORIZED|Agadir    |2026-12-08 09:41:16|2026-12-08 09:54:40.711|804     |
+|TX-00000880|AUTHORIZED|Agadir    |2026-12-08 09:42:28|2026-12-08 09:54:48.219|740     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000801|P2M |Casablanca|COMPLETED |83.75     |2026-12-08 09:54:40|2026-12-08 09:54:40.454|0       |0        |750   |
+|TX-00000816|P2M |Tanger    |AUTHORIZED|711.99    |2026-12-08 09:54:40|2026-12-08 09:54:40.638|0       |0        |751   |
+|TX-00000836|P2M |Casablanca|INITIATED |74.18     |2026-12-08 09:54:40|2026-12-08 09:54:40.746|0       |0        |752   |
+|TX-00000837|P2M |Casablanca|INITIATED |34.49     |2026-12-08 09:54:40|2026-12-08 09:54:40.802|0       |0        |753   |
+|TX-00000838|P2M |Tanger    |INITIATED |211.55    |2026-12-08 09:54:40|2026-12-08 09:54:40.853|0       |0        |754   |
+|TX-00000839|P2M |Fes       |INITIATED |459.93    |2026-12-08 09:54:40|2026-12-08 09:54:40.88 |0       |0        |755   |
+|TX-00000809|P2P |Tanger    |AUTHORIZED|845.21    |2026-12-08 09:54:41|2026-12-08 09:54:41.01 |0       |0        |756   |
+|TX-00000823|P2M |Kenitra   |AUTHORIZED|91.85     |2026-12-08 09:54:41|2026-12-08 09:54:41.315|0       |0        |757   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |48   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |20   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |35   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |75   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Marrakech |2    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Casablanca|2    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Agadir    |3    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |46   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|156  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |12   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Agadir    |42   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |78   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Kenitra   |3    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |13   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Rabat     |2    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=3 lignes=201 max_event_time=2026-12-08T09:54:49.000Z watermark=2026-12-08T09:44:39.000Z lignes_ecartees_par_watermark=0 etat=22
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   16|
+|    Agadir| COMPLETED|   14|
+|    Agadir| INITIATED|   15|
+|    Agadir|  REJECTED|    2|
+|Casablanca|AUTHORIZED|   50|
+|Casablanca| COMPLETED|   47|
+|Casablanca| INITIATED|   54|
+|Casablanca|  REJECTED|   10|
+|       Fes|AUTHORIZED|   15|
+|       Fes| COMPLETED|   17|
+|       Fes| INITIATED|   17|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   13|
+|   Kenitra| COMPLETED|   12|
+|   Kenitra| INITIATED|   12|
+|   Kenitra|  REJECTED|    1|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   16|
+| Marrakech| COMPLETED|   14|
+| Marrakech| INITIATED|   17|
+| Marrakech|  REJECTED|    1|
+|    Meknes|AUTHORIZED|    7|
+|    Meknes| COMPLETED|    8|
+|    Meknes| INITIATED|    7|
+|     Oujda|AUTHORIZED|    2|
+|     Oujda| COMPLETED|    2|
+|     Oujda| INITIATED|    6|
+|     Oujda|  REJECTED|    3|
+|     Rabat|AUTHORIZED|   27|
+|     Rabat| COMPLETED|   26|
+|     Rabat| INITIATED|   27|
+|     Rabat|  REJECTED|    3|
+|    Tanger|AUTHORIZED|   23|
+|    Tanger| COMPLETED|   26|
+|    Tanger| INITIATED|   24|
+|    Tanger|  REJECTED|    3|
+|   Tetouan|AUTHORIZED|    4|
+|   Tetouan| COMPLETED|    4|
+|   Tetouan| INITIATED|    3|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000897|P2M |Casablanca|INITIATED |64.74     |2026-12-08 09:54:50|2026-12-08 09:54:50.038|0       |0        |820   |
+|TX-00000855|P2M |Fes       |COMPLETED |213.93    |2026-12-08 09:54:50|2026-12-08 09:54:50.086|0       |0        |821   |
+|TX-00000836|P2M |Casablanca|COMPLETED |74.18     |2026-12-08 09:54:50|2026-12-08 09:54:50.119|0       |0        |822   |
+|TX-00000900|P2M |Casablanca|INITIATED |208.39    |2026-12-08 09:54:50|2026-12-08 09:54:50.258|0       |0        |823   |
+|TX-00000901|P2M |Rabat     |INITIATED |346.95    |2026-12-08 09:54:50|2026-12-08 09:54:50.312|0       |0        |824   |
+|TX-00000889|P2P |Rabat     |AUTHORIZED|125.47    |2026-12-08 09:54:50|2026-12-08 09:54:50.415|0       |0        |825   |
+|TX-00000838|P2M |Tanger    |COMPLETED |211.55    |2026-12-08 09:54:47|2026-12-08 09:54:50.48 |3       |0        |826   |
+|TX-00000877|P2M |Rabat     |COMPLETED |316.87    |2026-12-08 09:54:50|2026-12-08 09:54:50.541|0       |0        |827   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-----------+----------+---------+-------------------+-----------------------+--------+
+|tx_id      |status    |city     |event_time         |kafka_ts               |retard_s|
++-----------+----------+---------+-------------------+-----------------------+--------+
+|TX-00000934|AUTHORIZED|Marrakech|2026-12-08 09:43:50|2026-12-08 09:54:58.575|668     |
+|TX-00000942|INITIATED |Rabat    |2026-12-08 09:40:42|2026-12-08 09:54:57.411|855     |
++-----------+----------+---------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |69   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |28   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |2    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |43   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |89   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|3    |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Marrakech |3    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |67   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |3    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|200  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |21   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |108  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Agadir    |55   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Marrakech |1    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |18   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Rabat     |3    |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
+[WATERMARK] batch=4 lignes=181 max_event_time=2026-12-08T09:54:59.000Z watermark=2026-12-08T09:44:49.000Z lignes_ecartees_par_watermark=0 etat=23
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   19|
+|    Agadir| COMPLETED|   20|
+|    Agadir| INITIATED|   18|
+|    Agadir|  REJECTED|    3|
+|Casablanca|AUTHORIZED|   64|
+|Casablanca| COMPLETED|   63|
+|Casablanca| INITIATED|   70|
+|Casablanca|  REJECTED|   10|
+|       Fes|AUTHORIZED|   22|
+|       Fes| COMPLETED|   23|
+|       Fes| INITIATED|   25|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   15|
+|   Kenitra| COMPLETED|   15|
+|   Kenitra| INITIATED|   15|
+|   Kenitra|  REJECTED|    1|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   24|
+| Marrakech| COMPLETED|   20|
+| Marrakech| INITIATED|   25|
+| Marrakech|  REJECTED|    1|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|    9|
+|    Meknes| COMPLETED|   10|
+|    Meknes| INITIATED|   11|
+|     Oujda|AUTHORIZED|    4|
+|     Oujda| COMPLETED|    3|
+|     Oujda| INITIATED|    8|
+|     Oujda|  REJECTED|    3|
+|     Rabat|AUTHORIZED|   39|
+|     Rabat| COMPLETED|   34|
+|     Rabat| INITIATED|   39|
+|     Rabat|  REJECTED|    3|
+|     Rabat|  REVERSED|    1|
+|    Tanger|AUTHORIZED|   27|
+|    Tanger| COMPLETED|   29|
+|    Tanger| INITIATED|   32|
+|    Tanger|  REJECTED|    3|
+|   Tetouan|AUTHORIZED|    7|
+|   Tetouan| COMPLETED|    6|
+|   Tetouan| INITIATED|    7|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00000963|P2M |Casablanca|INITIATED |180.72    |2026-12-08 09:55:00|2026-12-08 09:55:00.305|0       |0        |883   |
+|TX-00000964|P2M |Tetouan   |INITIATED |115.32    |2026-12-08 09:55:00|2026-12-08 09:55:00.339|0       |0        |884   |
+|TX-00000965|P2P |Oujda     |INITIATED |114.1     |2026-12-08 09:55:00|2026-12-08 09:55:00.343|0       |0        |885   |
+|TX-00000932|P2M |Casablanca|AUTHORIZED|236.0     |2026-12-08 09:55:00|2026-12-08 09:55:00.367|0       |0        |886   |
+|TX-00000967|P2M |Tanger    |INITIATED |246.65    |2026-12-08 09:55:00|2026-12-08 09:55:00.45 |0       |0        |887   |
+|TX-00000969|P2M |Casablanca|INITIATED |66.6      |2026-12-08 09:55:00|2026-12-08 09:55:00.621|0       |0        |888   |
+|TX-00000945|P2M |Tanger    |AUTHORIZED|109.65    |2026-12-08 09:55:00|2026-12-08 09:55:00.819|0       |0        |889   |
+|TX-00000930|P2P |Marrakech |COMPLETED |496.74    |2026-12-08 09:55:00|2026-12-08 09:55:00.899|0       |0        |890   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-----------+---------+------+-------------------+-----------------------+--------+
+|tx_id      |status   |city  |event_time         |kafka_ts               |retard_s|
++-----------+---------+------+-------------------+-----------------------+--------+
+|TX-00000979|COMPLETED|Tanger|2026-12-08 09:40:59|2026-12-08 09:55:06.017|847     |
+|TX-00000991|INITIATED|Fes   |2026-12-08 09:43:59|2026-12-08 09:55:02.996|663     |
++-----------+---------+------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |11   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |3    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |29   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Tanger    |1    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |31   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|51   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |30   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |22   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |18   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |68   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |9    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|202  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |3    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |6    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |24   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |12   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |19   |
+|2026-12-08 09:40:00|2026-12-08 09:45:00|Fes       |1    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=5 lignes=223 max_event_time=2026-12-08T09:55:09.000Z watermark=2026-12-08T09:44:59.000Z lignes_ecartees_par_watermark=0 etat=35
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   23|
+|    Agadir| COMPLETED|   23|
+|    Agadir| INITIATED|   23|
+|    Agadir|  REJECTED|    3|
+|Casablanca|AUTHORIZED|   81|
+|Casablanca| COMPLETED|   76|
+|Casablanca| INITIATED|   87|
+|Casablanca|  REJECTED|   15|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   31|
+|       Fes| COMPLETED|   32|
+|       Fes| INITIATED|   32|
+|       Fes|  REJECTED|    1|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   19|
+|   Kenitra| COMPLETED|   17|
+|   Kenitra| INITIATED|   19|
+|   Kenitra|  REJECTED|    2|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   31|
+| Marrakech| COMPLETED|   28|
+| Marrakech| INITIATED|   32|
+| Marrakech|  REJECTED|    2|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   15|
+|    Meknes| COMPLETED|   16|
+|    Meknes| INITIATED|   17|
+|    Meknes|  REJECTED|    1|
+|     Oujda|AUTHORIZED|    6|
+|     Oujda| COMPLETED|    6|
+|     Oujda| INITIATED|   10|
+|     Oujda|  REJECTED|    3|
+|     Rabat|AUTHORIZED|   48|
+|     Rabat| COMPLETED|   45|
+|     Rabat| INITIATED|   47|
+|     Rabat|  REJECTED|    4|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   39|
+|    Tanger| COMPLETED|   40|
+|    Tanger| INITIATED|   40|
+|    Tanger|  REJECTED|    5|
+|   Tetouan|AUTHORIZED|   10|
+|   Tetouan| COMPLETED|   10|
+|   Tetouan| INITIATED|    9|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001001|P2M |Kenitra   |COMPLETED |16.92     |2026-12-08 09:55:10|2026-12-08 09:55:10.03 |0       |0        |964   |
+|TX-00001018|P2M |Casablanca|AUTHORIZED|347.54    |2026-12-08 09:55:10|2026-12-08 09:55:10.318|0       |0        |965   |
+|TX-00001012|P2M |Casablanca|COMPLETED |41.82     |2026-12-08 09:55:10|2026-12-08 09:55:10.414|0       |0        |966   |
+|TX-00001028|P2P |Tanger    |INITIATED |34.4      |2026-12-08 09:55:10|2026-12-08 09:55:10.793|0       |0        |967   |
+|TX-00001029|P2M |Rabat     |INITIATED |39.04     |2026-12-08 09:55:11|2026-12-08 09:55:11.17 |0       |0        |968   |
+|TX-00001031|P2M |Marrakech |INITIATED |345.95    |2026-12-08 09:55:11|2026-12-08 09:55:11.332|0       |0        |969   |
+|TX-00001011|P2M |Kenitra   |AUTHORIZED|254.1     |2026-12-08 09:55:11|2026-12-08 09:55:11.732|0       |0        |970   |
+|TX-00001033|P2P |Oujda     |INITIATED |15.16     |2026-12-08 09:55:11|2026-12-08 09:55:11.878|0       |0        |971   |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-----+------+----+----------+--------+--------+
+|tx_id|status|city|event_time|kafka_ts|retard_s|
++-----+------+----+----------+--------+--------+
++-----+------+----+----------+--------+--------+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |19   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |5    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|104  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |47   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|4    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |40   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |5    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |53   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |25   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |10   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |37   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |19   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |109  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=6 lignes=155 max_event_time=2026-12-08T09:55:19.000Z watermark=2026-12-08T09:45:09.000Z lignes_ecartees_par_watermark=0 etat=28
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   25|
+|    Agadir| COMPLETED|   25|
+|    Agadir| INITIATED|   25|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|   99|
+|Casablanca| COMPLETED|   89|
+|Casablanca| INITIATED|  106|
+|Casablanca|  REJECTED|   19|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   35|
+|       Fes| COMPLETED|   36|
+|       Fes| INITIATED|   37|
+|       Fes|  REJECTED|    1|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   21|
+|   Kenitra| COMPLETED|   20|
+|   Kenitra| INITIATED|   21|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   37|
+| Marrakech| COMPLETED|   33|
+| Marrakech| INITIATED|   39|
+| Marrakech|  REJECTED|    2|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   17|
+|    Meknes| COMPLETED|   19|
+|    Meknes| INITIATED|   19|
+|    Meknes|  REJECTED|    1|
+|     Oujda|AUTHORIZED|    7|
+|     Oujda| COMPLETED|    7|
+|     Oujda| INITIATED|   11|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   55|
+|     Rabat| COMPLETED|   51|
+|     Rabat| INITIATED|   59|
+|     Rabat|  REJECTED|    5|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   46|
+|    Tanger| COMPLETED|   44|
+|    Tanger| INITIATED|   46|
+|    Tanger|  REJECTED|    6|
+|   Tetouan|AUTHORIZED|   10|
+|   Tetouan| COMPLETED|   10|
+|   Tetouan| INITIATED|    9|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001062|P2M |Fes       |AUTHORIZED|161.54    |2026-12-08 09:55:20|2026-12-08 09:55:20.095|0       |0        |1007  |
+|TX-00001082|P2M |Casablanca|INITIATED |165.36    |2026-12-08 09:55:20|2026-12-08 09:55:20.136|0       |0        |1008  |
+|TX-00001067|P2M |Rabat     |AUTHORIZED|1323.58   |2026-12-08 09:55:20|2026-12-08 09:55:20.225|0       |0        |1009  |
+|TX-00001084|P2M |Rabat     |INITIATED |64.48     |2026-12-08 09:55:20|2026-12-08 09:55:20.297|0       |0        |1010  |
+|TX-00001076|P2M |Meknes    |AUTHORIZED|153.34    |2026-12-08 09:55:20|2026-12-08 09:55:20.649|0       |0        |1011  |
+|TX-00001087|P2P |Casablanca|INITIATED |161.23    |2026-12-08 09:55:20|2026-12-08 09:55:20.678|0       |0        |1012  |
+|TX-00001031|P2M |Marrakech |COMPLETED |345.95    |2026-12-08 09:55:20|2026-12-08 09:55:20.699|0       |0        |1013  |
+|TX-00001088|P2M |Rabat     |INITIATED |89.76     |2026-12-08 09:55:20|2026-12-08 09:55:20.968|0       |0        |1014  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001085|AUTHORIZED|Meknes    |2026-12-08 09:40:28|2026-12-08 09:55:23.933|895     |
+|TX-00001122|INITIATED |Fes       |2026-12-08 09:41:59|2026-12-08 09:55:26.215|807     |
+|TX-00001140|INITIATED |Meknes    |2026-12-08 09:44:41|2026-12-08 09:55:28.911|647     |
+|TX-00001115|AUTHORIZED|Meknes    |2026-12-08 09:41:43|2026-12-08 09:55:28.936|825     |
+|TX-00001144|INITIATED |Casablanca|2026-12-08 09:45:13|2026-12-08 09:55:29.284|616     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |33   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|158  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |71   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|5    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |90   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |55   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |35   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |11   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |22   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |51   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |31   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |15   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |110  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Oujda     |1    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=7 lignes=195 max_event_time=2026-12-08T09:55:29.000Z watermark=2026-12-08T09:45:19.000Z lignes_ecartees_par_watermark=2 etat=29
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   29|
+|    Agadir| COMPLETED|   29|
+|    Agadir| INITIATED|   29|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  115|
+|Casablanca| COMPLETED|  108|
+|Casablanca| INITIATED|  124|
+|Casablanca|  REJECTED|   21|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   40|
+|       Fes| COMPLETED|   39|
+|       Fes| INITIATED|   44|
+|       Fes|  REJECTED|    1|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   26|
+|   Kenitra| COMPLETED|   24|
+|   Kenitra| INITIATED|   26|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   41|
+| Marrakech| COMPLETED|   39|
+| Marrakech| INITIATED|   43|
+| Marrakech|  REJECTED|    3|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   22|
+|    Meknes| COMPLETED|   21|
+|    Meknes| INITIATED|   25|
+|    Meknes|  REJECTED|    1|
+|     Oujda|AUTHORIZED|    9|
+|     Oujda| COMPLETED|    9|
+|     Oujda| INITIATED|   13|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   67|
+|     Rabat| COMPLETED|   63|
+|     Rabat| INITIATED|   71|
+|     Rabat|  REJECTED|    7|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   52|
+|    Tanger| COMPLETED|   50|
+|    Tanger| INITIATED|   58|
+|    Tanger|  REJECTED|    6|
+|   Tetouan|AUTHORIZED|   11|
+|   Tetouan| COMPLETED|   11|
+|   Tetouan| INITIATED|   10|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001153|COMPLETED |Casablanca|2026-12-08 09:43:52|2026-12-08 09:55:35.262|703     |
+|TX-00001158|COMPLETED |Rabat     |2026-12-08 09:45:28|2026-12-08 09:55:37.285|609     |
+|TX-00001171|INITIATED |Fes       |2026-12-08 09:44:09|2026-12-08 09:55:33.616|684     |
+|TX-00001180|AUTHORIZED|Kenitra   |2026-12-08 09:41:44|2026-12-08 09:55:37.331|833     |
+|TX-00001191|AUTHORIZED|Agadir    |2026-12-08 09:43:06|2026-12-08 09:55:39.408|753     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001153|P2M |Casablanca|INITIATED |398.47    |2026-12-08 09:55:30|2026-12-08 09:55:30.016|0       |0        |1077  |
+|TX-00001154|P2M |Marrakech |INITIATED |108.87    |2026-12-08 09:55:30|2026-12-08 09:55:30.298|0       |0        |1078  |
+|TX-00001157|P2M |Fes       |INITIATED |245.68    |2026-12-08 09:55:31|2026-12-08 09:55:31.208|0       |0        |1079  |
+|TX-00001119|P2M |Fes       |REJECTED  |619.22    |2026-12-08 09:55:31|2026-12-08 09:55:31.335|0       |0        |1080  |
+|TX-00001158|P2M |Rabat     |INITIATED |52.09     |2026-12-08 09:55:31|2026-12-08 09:55:31.415|0       |0        |1081  |
+|TX-00001131|P2M |Tanger    |AUTHORIZED|166.09    |2026-12-08 09:48:58|2026-12-08 09:55:31.487|393     |0        |1082  |
+|TX-00001159|P2M |Tanger    |INITIATED |9.73      |2026-12-08 09:55:31|2026-12-08 09:55:31.52 |0       |0        |1083  |
+|TX-00001161|P2M |Tetouan   |INITIATED |59.58     |2026-12-08 09:55:31|2026-12-08 09:55:31.54 |0       |0        |1084  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |45   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |7    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |105  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|202  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |90   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |113  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |51   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |69   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |6    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |16   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|204  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |75   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |40   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=8 lignes=191 max_event_time=2026-12-08T09:55:39.000Z watermark=2026-12-08T09:45:29.000Z lignes_ecartees_par_watermark=4 etat=29
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   32|
+|    Agadir| COMPLETED|   32|
+|    Agadir| INITIATED|   32|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  132|
+|Casablanca| COMPLETED|  121|
+|Casablanca| INITIATED|  137|
+|Casablanca|  REJECTED|   25|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   48|
+|       Fes| COMPLETED|   48|
+|       Fes| INITIATED|   50|
+|       Fes|  REJECTED|    3|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   30|
+|   Kenitra| COMPLETED|   28|
+|   Kenitra| INITIATED|   31|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   44|
+| Marrakech| COMPLETED|   41|
+| Marrakech| INITIATED|   50|
+| Marrakech|  REJECTED|    5|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   27|
+|    Meknes| COMPLETED|   26|
+|    Meknes| INITIATED|   30|
+|    Meknes|  REJECTED|    2|
+|     Oujda|AUTHORIZED|    9|
+|     Oujda| COMPLETED|    9|
+|     Oujda| INITIATED|   13|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   74|
+|     Rabat| COMPLETED|   72|
+|     Rabat| INITIATED|   78|
+|     Rabat|  REJECTED|    8|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   67|
+|    Tanger| COMPLETED|   63|
+|    Tanger| INITIATED|   66|
+|    Tanger|  REJECTED|    7|
+|   Tetouan|AUTHORIZED|   13|
+|   Tetouan| COMPLETED|   12|
+|   Tetouan| INITIATED|   12|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001233|AUTHORIZED|Casablanca|2026-12-08 09:43:54|2026-12-08 09:55:45.486|711     |
+|TX-00001223|INITIATED |Casablanca|2026-12-08 09:43:22|2026-12-08 09:55:41.736|739     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001209|P2M |Agadir    |INITIATED |47.26     |2026-12-08 09:55:39|2026-12-08 09:55:39.99 |0       |0        |1144  |
+|TX-00001195|P2M |Kenitra   |AUTHORIZED|256.86    |2026-12-08 09:55:40|2026-12-08 09:55:40.472|0       |0        |1145  |
+|TX-00001174|P2M |Casablanca|COMPLETED |152.5     |2026-12-08 09:55:40|2026-12-08 09:55:40.548|0       |0        |1146  |
+|TX-00001203|P2M |Rabat     |AUTHORIZED|2209.68   |2026-12-08 09:55:40|2026-12-08 09:55:40.623|0       |0        |1147  |
+|TX-00001181|P2P |Casablanca|COMPLETED |714.51    |2026-12-08 09:55:40|2026-12-08 09:55:40.952|0       |0        |1148  |
+|TX-00001182|P2M |Marrakech |COMPLETED |294.93    |2026-12-08 09:55:41|2026-12-08 09:55:41.062|0       |0        |1149  |
+|TX-00001198|P2M |Marrakech |AUTHORIZED|194.4     |2026-12-08 09:55:41|2026-12-08 09:55:41.163|0       |0        |1150  |
+|TX-00001209|P2M |Agadir    |AUTHORIZED|47.26     |2026-12-08 09:55:41|2026-12-08 09:55:41.228|0       |0        |1151  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |56   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |131  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|273  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|6    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |135  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |60   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |88   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |7    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|205  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |22   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |52   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |89   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |17   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=9 lignes=197 max_event_time=2026-12-08T09:55:49.000Z watermark=2026-12-08T09:45:39.000Z lignes_ecartees_par_watermark=1 etat=29
+-------------------------------------------
+Batch: 9
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   37|
+|    Agadir| COMPLETED|   36|
+|    Agadir| INITIATED|   36|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  157|
+|Casablanca| COMPLETED|  143|
+|Casablanca| INITIATED|  164|
+|Casablanca|  REJECTED|   26|
+|Casablanca|  REVERSED|    1|
+|       Fes|AUTHORIZED|   53|
+|       Fes| COMPLETED|   52|
+|       Fes| INITIATED|   55|
+|       Fes|  REJECTED|    3|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   34|
+|   Kenitra| COMPLETED|   33|
+|   Kenitra| INITIATED|   33|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   51|
+| Marrakech| COMPLETED|   46|
+| Marrakech| INITIATED|   55|
+| Marrakech|  REJECTED|    7|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   29|
+|    Meknes| COMPLETED|   29|
+|    Meknes| INITIATED|   31|
+|    Meknes|  REJECTED|    4|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|    9|
+|     Oujda| COMPLETED|    9|
+|     Oujda| INITIATED|   15|
+|     Oujda|  REJECTED|    4|
+|     Rabat|AUTHORIZED|   81|
+|     Rabat| COMPLETED|   79|
+|     Rabat| INITIATED|   86|
+|     Rabat|  REJECTED|    9|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   76|
+|    Tanger| COMPLETED|   69|
+|    Tanger| INITIATED|   77|
+|    Tanger|  REJECTED|    7|
+|   Tetouan|AUTHORIZED|   15|
+|   Tetouan| COMPLETED|   14|
+|   Tetouan| INITIATED|   14|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001251|P2P |Fes       |COMPLETED |301.77    |2026-12-08 09:55:50|2026-12-08 09:55:50.076|0       |0        |1203  |
+|TX-00001276|P2M |Meknes    |INITIATED |276.43    |2026-12-08 09:55:50|2026-12-08 09:55:50.151|0       |0        |1204  |
+|TX-00001262|P2M |Oujda     |AUTHORIZED|337.17    |2026-12-08 09:55:50|2026-12-08 09:55:50.405|0       |0        |1205  |
+|TX-00001236|P2M |Agadir    |COMPLETED |26.52     |2026-12-08 09:47:14|2026-12-08 09:55:50.425|516     |0        |1206  |
+|TX-00001272|P2M |Fes       |AUTHORIZED|148.26    |2026-12-08 09:55:50|2026-12-08 09:55:50.827|0       |0        |1207  |
+|TX-00001266|P2M |Oujda     |REJECTED  |112.05    |2026-12-08 09:55:50|2026-12-08 09:55:50.985|0       |0        |1208  |
+|TX-00001270|P2M |Casablanca|AUTHORIZED|67.65     |2026-12-08 09:55:51|2026-12-08 09:55:51.122|0       |0        |1209  |
+|TX-00001259|P2P |Tanger    |REJECTED  |1043.09   |2026-12-08 09:55:51|2026-12-08 09:55:51.211|0       |0        |1210  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001284|AUTHORIZED|Fes       |2026-12-08 09:41:52|2026-12-08 09:55:56.339|844     |
+|TX-00001280|AUTHORIZED|Marrakech |2026-12-08 09:44:56|2026-12-08 09:55:52.051|656     |
+|TX-00001321|INITIATED |Meknes    |2026-12-08 09:41:41|2026-12-08 09:55:57.977|856     |
+|TX-00001326|INITIATED |Casablanca|2026-12-08 09:45:22|2026-12-08 09:55:58.674|636     |
+|TX-00001311|INITIATED |Tetouan   |2026-12-08 09:45:35|2026-12-08 09:55:55.957|620     |
+|TX-00001299|COMPLETED |Oujda     |2026-12-08 09:44:33|2026-12-08 09:55:59.227|686     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |62   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tetouan   |2    |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Agadir    |2    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|324  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |159  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|7    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |70   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |157  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |102  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |4    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |107  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |21   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |55   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Oujda     |20   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=10 lignes=166 max_event_time=2026-12-08T09:55:59.000Z watermark=2026-12-08T09:45:49.000Z lignes_ecartees_par_watermark=4 etat=30
+-------------------------------------------
+Batch: 10
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   38|
+|    Agadir| COMPLETED|   38|
+|    Agadir| INITIATED|   37|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  171|
+|Casablanca| COMPLETED|  159|
+|Casablanca| INITIATED|  181|
+|Casablanca|  REJECTED|   30|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   60|
+|       Fes| COMPLETED|   58|
+|       Fes| INITIATED|   62|
+|       Fes|  REJECTED|    3|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   36|
+|   Kenitra| COMPLETED|   35|
+|   Kenitra| INITIATED|   35|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   55|
+| Marrakech| COMPLETED|   50|
+| Marrakech| INITIATED|   61|
+| Marrakech|  REJECTED|    8|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   33|
+|    Meknes| COMPLETED|   30|
+|    Meknes| INITIATED|   36|
+|    Meknes|  REJECTED|    5|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   11|
+|     Oujda| COMPLETED|   11|
+|     Oujda| INITIATED|   16|
+|     Oujda|  REJECTED|    5|
+|     Rabat|AUTHORIZED|   88|
+|     Rabat| COMPLETED|   85|
+|     Rabat| INITIATED|   93|
+|     Rabat|  REJECTED|   11|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   82|
+|    Tanger| COMPLETED|   79|
+|    Tanger| INITIATED|   85|
+|    Tanger|  REJECTED|   11|
+|   Tetouan|AUTHORIZED|   15|
+|   Tetouan| COMPLETED|   15|
+|   Tetouan| INITIATED|   15|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001313|P2M |Casablanca|AUTHORIZED|114.73    |2026-12-08 09:56:00|2026-12-08 09:56:00.117|0       |0        |1257  |
+|TX-00001330|P2P |Fes       |INITIATED |73.45     |2026-12-08 09:56:00|2026-12-08 09:56:00.189|0       |0        |1258  |
+|TX-00001332|P2M |Kenitra   |INITIATED |517.58    |2026-12-08 09:56:00|2026-12-08 09:56:00.301|0       |0        |1259  |
+|TX-00001319|P2M |Rabat     |AUTHORIZED|98.67     |2026-12-08 09:56:00|2026-12-08 09:56:00.355|0       |0        |1260  |
+|TX-00001284|P2M |Fes       |COMPLETED |55.7      |2026-12-08 09:54:23|2026-12-08 09:56:00.401|97      |0        |1261  |
+|TX-00001333|P2P |Marrakech |INITIATED |728.28    |2026-12-08 09:56:00|2026-12-08 09:56:00.509|0       |0        |1262  |
+|TX-00001337|P2P |Tanger    |INITIATED |160.26    |2026-12-08 09:56:01|2026-12-08 09:56:01.013|0       |0        |1263  |
+|TX-00001338|P2M |Rabat     |INITIATED |1055.71   |2026-12-08 09:56:01|2026-12-08 09:56:01.101|0       |0        |1264  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001371|AUTHORIZED|Tanger    |2026-12-08 09:41:12|2026-12-08 09:56:07.842|895     |
+|TX-00001334|COMPLETED |Casablanca|2026-12-08 09:44:06|2026-12-08 09:56:04.677|718     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |78   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |70   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |9    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |30   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|351  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |188  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |125  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |193  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |76   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |28   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|206  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |119  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |112  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |25   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Marrakech |2    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |59   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=11 lignes=173 max_event_time=2026-12-08T09:56:09.000Z watermark=2026-12-08T09:45:59.000Z lignes_ecartees_par_watermark=2 etat=30
+-------------------------------------------
+Batch: 11
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   39|
+|    Agadir| COMPLETED|   39|
+|    Agadir| INITIATED|   39|
+|    Agadir|  REJECTED|    4|
+|Casablanca|AUTHORIZED|  180|
+|Casablanca| COMPLETED|  168|
+|Casablanca| INITIATED|  190|
+|Casablanca|  REJECTED|   32|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   63|
+|       Fes| COMPLETED|   63|
+|       Fes| INITIATED|   66|
+|       Fes|  REJECTED|    4|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   42|
+|   Kenitra| COMPLETED|   39|
+|   Kenitra| INITIATED|   41|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   64|
+| Marrakech| COMPLETED|   56|
+| Marrakech| INITIATED|   69|
+| Marrakech|  REJECTED|    9|
+| Marrakech|  REVERSED|    1|
+|    Meknes|AUTHORIZED|   34|
+|    Meknes| COMPLETED|   33|
+|    Meknes| INITIATED|   37|
+|    Meknes|  REJECTED|    7|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   12|
+|     Oujda| COMPLETED|   12|
+|     Oujda| INITIATED|   18|
+|     Oujda|  REJECTED|    5|
+|     Rabat|AUTHORIZED|  102|
+|     Rabat| COMPLETED|   94|
+|     Rabat| INITIATED|  108|
+|     Rabat|  REJECTED|   11|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   92|
+|    Tanger| COMPLETED|   86|
+|    Tanger| INITIATED|   98|
+|    Tanger|  REJECTED|   13|
+|   Tetouan|AUTHORIZED|   17|
+|   Tetouan| COMPLETED|   17|
+|   Tetouan| INITIATED|   17|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-----------+----+---------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city     |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+---------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001368|P2M |Marrakech|AUTHORIZED|312.66    |2026-12-08 09:56:10|2026-12-08 09:56:10.024|0       |0        |1328  |
+|TX-00001361|P2M |Rabat    |REJECTED  |225.81    |2026-12-08 09:56:10|2026-12-08 09:56:10.056|0       |0        |1329  |
+|TX-00001354|P2M |Tanger   |REJECTED  |167.75    |2026-12-08 09:56:10|2026-12-08 09:56:10.164|0       |0        |1330  |
+|TX-00001381|P2M |Oujda    |AUTHORIZED|202.28    |2026-12-08 09:56:10|2026-12-08 09:56:10.185|0       |0        |1331  |
+|TX-00001350|P2M |Marrakech|COMPLETED |79.18     |2026-12-08 09:56:10|2026-12-08 09:56:10.314|0       |0        |1332  |
+|TX-00001395|P2M |Rabat    |INITIATED |39.13     |2026-12-08 09:56:10|2026-12-08 09:56:10.693|0       |0        |1333  |
+|TX-00001355|P2M |Rabat    |COMPLETED |12.42     |2026-12-08 09:56:10|2026-12-08 09:56:10.744|0       |0        |1334  |
+|TX-00001400|P2P |Rabat    |INITIATED |632.57    |2026-12-08 09:56:11|2026-12-08 09:56:11.089|0       |0        |1335  |
++-----------+----+---------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-----------+---------+-----+-------------------+-----------------------+--------+
+|tx_id      |status   |city |event_time         |kafka_ts               |retard_s|
++-----------+---------+-----+-------------------+-----------------------+--------+
+|TX-00001407|COMPLETED|Rabat|2026-12-08 09:41:44|2026-12-08 09:56:18.522|874     |
+|TX-00001373|COMPLETED|Rabat|2026-12-08 09:45:18|2026-12-08 09:56:14.123|656     |
++-----------+---------+-----+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |84   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |10   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|386  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |204  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|8    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |84   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |231  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Rabat     |8    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |144  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |32   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |5    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|207  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |36   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |139  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |114  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |70   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=12 lignes=176 max_event_time=2026-12-08T09:56:19.000Z watermark=2026-12-08T09:46:09.000Z lignes_ecartees_par_watermark=1 etat=30
+-------------------------------------------
+Batch: 12
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   42|
+|    Agadir| COMPLETED|   41|
+|    Agadir| INITIATED|   44|
+|    Agadir|  REJECTED|    5|
+|Casablanca|AUTHORIZED|  189|
+|Casablanca| COMPLETED|  176|
+|Casablanca| INITIATED|  205|
+|Casablanca|  REJECTED|   37|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   70|
+|       Fes| COMPLETED|   68|
+|       Fes| INITIATED|   75|
+|       Fes|  REJECTED|    4|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   43|
+|   Kenitra| COMPLETED|   42|
+|   Kenitra| INITIATED|   43|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   69|
+| Marrakech| COMPLETED|   63|
+| Marrakech| INITIATED|   74|
+| Marrakech|  REJECTED|    9|
+| Marrakech|  REVERSED|    3|
+|    Meknes|AUTHORIZED|   35|
+|    Meknes| COMPLETED|   34|
+|    Meknes| INITIATED|   41|
+|    Meknes|  REJECTED|    9|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   17|
+|     Oujda| COMPLETED|   13|
+|     Oujda| INITIATED|   21|
+|     Oujda|  REJECTED|    7|
+|     Rabat|AUTHORIZED|  115|
+|     Rabat| COMPLETED|  107|
+|     Rabat| INITIATED|  122|
+|     Rabat|  REJECTED|   13|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|   97|
+|    Tanger| COMPLETED|   93|
+|    Tanger| INITIATED|  101|
+|    Tanger|  REJECTED|   15|
+|   Tetouan|AUTHORIZED|   19|
+|   Tetouan| COMPLETED|   18|
+|   Tetouan| INITIATED|   18|
+|   Tetouan|  REJECTED|    1|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001419|P2P |Fes       |REJECTED  |351.67    |2026-12-08 09:56:20|2026-12-08 09:56:20.065|0       |0        |1400  |
+|TX-00001430|P2M |Agadir    |AUTHORIZED|420.42    |2026-12-08 09:56:20|2026-12-08 09:56:20.086|0       |0        |1401  |
+|TX-00001453|P2M |Tetouan   |INITIATED |567.62    |2026-12-08 09:56:20|2026-12-08 09:56:20.099|0       |0        |1402  |
+|TX-00001454|P2M |Casablanca|INITIATED |110.54    |2026-12-08 09:56:20|2026-12-08 09:56:20.132|0       |0        |1403  |
+|TX-00001415|P2M |Fes       |COMPLETED |681.74    |2026-12-08 09:56:20|2026-12-08 09:56:20.182|0       |0        |1404  |
+|TX-00001455|P2M |Fes       |INITIATED |89.38     |2026-12-08 09:56:20|2026-12-08 09:56:20.483|0       |0        |1405  |
+|TX-00001442|P2M |Rabat     |AUTHORIZED|871.4     |2026-12-08 09:56:20|2026-12-08 09:56:20.499|0       |0        |1406  |
+|TX-00001434|P2P |Oujda     |REJECTED  |713.69    |2026-12-08 09:56:20|2026-12-08 09:56:20.549|0       |0        |1407  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
++-----------+----------+----+-------------------+-----------------------+--------+
+|tx_id      |status    |city|event_time         |kafka_ts               |retard_s|
++-----------+----------+----+-------------------+-----------------------+--------+
+|TX-00001455|AUTHORIZED|Fes |2026-12-08 09:41:50|2026-12-08 09:56:23.091|873     |
++-----------+----------+----+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |89   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Fes       |71   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Meknes    |2    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |31   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Agadir    |4    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|427  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |226  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|9    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |91   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |264  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |160  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |94   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |69   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |39   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|208  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |159  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |86   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |44   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |115  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Oujda     |2    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=13 lignes=190 max_event_time=2026-12-08T09:56:29.000Z watermark=2026-12-08T09:46:19.000Z lignes_ecartees_par_watermark=1 etat=30
+-------------------------------------------
+Batch: 13
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   49|
+|    Agadir| COMPLETED|   46|
+|    Agadir| INITIATED|   48|
+|    Agadir|  REJECTED|    6|
+|    Agadir|  REVERSED|    1|
+|Casablanca|AUTHORIZED|  205|
+|Casablanca| COMPLETED|  188|
+|Casablanca| INITIATED|  218|
+|Casablanca|  REJECTED|   39|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   78|
+|       Fes| COMPLETED|   77|
+|       Fes| INITIATED|   79|
+|       Fes|  REJECTED|    5|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   45|
+|   Kenitra| COMPLETED|   44|
+|   Kenitra| INITIATED|   44|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   72|
+| Marrakech| COMPLETED|   66|
+| Marrakech| INITIATED|   83|
+| Marrakech|  REJECTED|   10|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   40|
+|    Meknes| COMPLETED|   36|
+|    Meknes| INITIATED|   46|
+|    Meknes|  REJECTED|    9|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   20|
+|     Oujda| COMPLETED|   15|
+|     Oujda| INITIATED|   24|
+|     Oujda|  REJECTED|    8|
+|     Rabat|AUTHORIZED|  125|
+|     Rabat| COMPLETED|  117|
+|     Rabat| INITIATED|  133|
+|     Rabat|  REJECTED|   16|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  103|
+|    Tanger| COMPLETED|   97|
+|    Tanger| INITIATED|  112|
+|    Tanger|  REJECTED|   17|
+|   Tetouan|AUTHORIZED|   21|
+|   Tetouan| COMPLETED|   20|
+|   Tetouan| INITIATED|   20|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001513|P2M |Fes       |INITIATED |1851.68   |2026-12-08 09:56:30|2026-12-08 09:56:30.365|0       |0        |1477  |
+|TX-00001486|P2M |Fes       |COMPLETED |18.53     |2026-12-08 09:56:30|2026-12-08 09:56:30.407|0       |0        |1478  |
+|TX-00001516|P2P |Rabat     |INITIATED |1989.48   |2026-12-08 09:50:30|2026-12-08 09:56:30.575|360     |0        |1479  |
+|TX-00001480|P2M |Oujda     |COMPLETED |585.86    |2026-12-08 09:56:31|2026-12-08 09:56:31.096|0       |0        |1480  |
+|TX-00001525|P2P |Tanger    |INITIATED |266.33    |2026-12-08 09:56:31|2026-12-08 09:56:31.163|0       |0        |1481  |
+|TX-00001526|P2P |Casablanca|INITIATED |444.15    |2026-12-08 09:56:31|2026-12-08 09:56:31.164|0       |0        |1482  |
+|TX-00001527|P2M |Rabat     |INITIATED |252.74    |2026-12-08 09:56:31|2026-12-08 09:56:31.222|0       |0        |1483  |
+|TX-00001507|P2M |Tanger    |AUTHORIZED|148.93    |2026-12-08 09:56:31|2026-12-08 09:56:31.57 |0       |0        |1484  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001535|INITIATED |Casablanca|2026-12-08 09:46:06|2026-12-08 09:56:32.22 |626     |
+|TX-00001507|COMPLETED |Tanger    |2026-12-08 09:45:27|2026-12-08 09:56:33.011|666     |
+|TX-00001567|AUTHORIZED|Tanger    |2026-12-08 09:45:25|2026-12-08 09:56:37.554|672     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |99   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Meknes    |3    |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |13   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|495  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |258  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |92   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|10   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |193  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |299  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |108  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|210  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |41   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |185  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |116  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |47   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |94   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=14 lignes=240 max_event_time=2026-12-08T09:56:39.000Z watermark=2026-12-08T09:46:29.000Z lignes_ecartees_par_watermark=0 etat=30
+-------------------------------------------
+Batch: 14
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   52|
+|    Agadir| COMPLETED|   49|
+|    Agadir| INITIATED|   50|
+|    Agadir|  REJECTED|    6|
+|    Agadir|  REVERSED|    1|
+|Casablanca|AUTHORIZED|  228|
+|Casablanca| COMPLETED|  207|
+|Casablanca| INITIATED|  245|
+|Casablanca|  REJECTED|   41|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   87|
+|       Fes| COMPLETED|   84|
+|       Fes| INITIATED|   89|
+|       Fes|  REJECTED|    5|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   49|
+|   Kenitra| COMPLETED|   45|
+|   Kenitra| INITIATED|   49|
+|   Kenitra|  REJECTED|    3|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   82|
+| Marrakech| COMPLETED|   76|
+| Marrakech| INITIATED|   94|
+| Marrakech|  REJECTED|   12|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   45|
+|    Meknes| COMPLETED|   40|
+|    Meknes| INITIATED|   50|
+|    Meknes|  REJECTED|   11|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   20|
+|     Oujda| COMPLETED|   16|
+|     Oujda| INITIATED|   26|
+|     Oujda|  REJECTED|    8|
+|     Rabat|AUTHORIZED|  136|
+|     Rabat| COMPLETED|  131|
+|     Rabat| INITIATED|  144|
+|     Rabat|  REJECTED|   16|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  116|
+|    Tanger| COMPLETED|  107|
+|    Tanger| INITIATED|  123|
+|    Tanger|  REJECTED|   19|
+|   Tetouan|AUTHORIZED|   22|
+|   Tetouan| COMPLETED|   20|
+|   Tetouan| INITIATED|   21|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001581|AUTHORIZED|Rabat     |2026-12-08 09:44:45|2026-12-08 09:56:40.608|715     |
+|TX-00001603|INITIATED |Kenitra   |2026-12-08 09:42:43|2026-12-08 09:56:41.33 |838     |
+|TX-00001582|AUTHORIZED|Casablanca|2026-12-08 09:42:21|2026-12-08 09:56:42.268|861     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001572|P2M |Rabat     |AUTHORIZED|579.56    |2026-12-08 09:56:40|2026-12-08 09:56:40.133|0       |0        |1564  |
+|TX-00001573|P2M |Kenitra   |AUTHORIZED|122.02    |2026-12-08 09:56:41|2026-12-08 09:56:41.126|0       |0        |1565  |
+|TX-00001591|P2M |Marrakech |AUTHORIZED|297.74    |2026-12-08 09:56:41|2026-12-08 09:56:41.127|0       |0        |1566  |
+|TX-00001553|P2M |Fes       |REJECTED  |74.63     |2026-12-08 09:56:41|2026-12-08 09:56:41.156|0       |0        |1567  |
+|TX-00001592|P2M |Fes       |AUTHORIZED|223.76    |2026-12-08 09:56:41|2026-12-08 09:56:41.247|0       |0        |1568  |
+|TX-00001565|P2M |Meknes    |REJECTED  |503.04    |2026-12-08 09:56:41|2026-12-08 09:56:41.304|0       |0        |1569  |
+|TX-00001564|P2P |Rabat     |COMPLETED |406.43    |2026-12-08 09:56:41|2026-12-08 09:56:41.608|0       |0        |1570  |
+|TX-00001551|P2M |Casablanca|COMPLETED |58.45     |2026-12-08 09:56:41|2026-12-08 09:56:41.704|0       |0        |1571  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |107  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|537  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |277  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|12   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |93   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |335  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |210  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |115  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Marrakech |70   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |47   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |200  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |106  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |117  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |53   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=15 lignes=176 max_event_time=2026-12-08T09:56:49.000Z watermark=2026-12-08T09:46:39.000Z lignes_ecartees_par_watermark=3 etat=30
+-------------------------------------------
+Batch: 15
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   55|
+|    Agadir| COMPLETED|   51|
+|    Agadir| INITIATED|   55|
+|    Agadir|  REJECTED|    8|
+|    Agadir|  REVERSED|    1|
+|Casablanca|AUTHORIZED|  243|
+|Casablanca| COMPLETED|  221|
+|Casablanca| INITIATED|  258|
+|Casablanca|  REJECTED|   44|
+|Casablanca|  REVERSED|    2|
+|       Fes|AUTHORIZED|   91|
+|       Fes| COMPLETED|   89|
+|       Fes| INITIATED|   93|
+|       Fes|  REJECTED|    7|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   50|
+|   Kenitra| COMPLETED|   49|
+|   Kenitra| INITIATED|   52|
+|   Kenitra|  REJECTED|    4|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   90|
+| Marrakech| COMPLETED|   82|
+| Marrakech| INITIATED|   98|
+| Marrakech|  REJECTED|   12|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   47|
+|    Meknes| COMPLETED|   41|
+|    Meknes| INITIATED|   53|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   22|
+|     Oujda| COMPLETED|   18|
+|     Oujda| INITIATED|   27|
+|     Oujda|  REJECTED|    9|
+|     Rabat|AUTHORIZED|  148|
+|     Rabat| COMPLETED|  141|
+|     Rabat| INITIATED|  158|
+|     Rabat|  REJECTED|   18|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  122|
+|    Tanger| COMPLETED|  114|
+|    Tanger| INITIATED|  130|
+|    Tanger|  REJECTED|   19|
+|   Tetouan|AUTHORIZED|   23|
+|   Tetouan| COMPLETED|   22|
+|   Tetouan| INITIATED|   24|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001649|P2P |Rabat     |INITIATED |455.55    |2026-12-08 09:56:50|2026-12-08 09:56:50.049|0       |0        |1616  |
+|TX-00001613|P2M |Casablanca|COMPLETED |367.36    |2026-12-08 09:56:50|2026-12-08 09:56:50.171|0       |0        |1617  |
+|TX-00001645|P2M |Agadir    |AUTHORIZED|1989.88   |2026-12-08 09:56:50|2026-12-08 09:56:50.322|0       |0        |1618  |
+|TX-00001652|P2M |Casablanca|INITIATED |224.54    |2026-12-08 09:56:50|2026-12-08 09:56:50.464|0       |0        |1619  |
+|TX-00001653|P2M |Meknes    |INITIATED |1902.23   |2026-12-08 09:56:50|2026-12-08 09:56:50.634|0       |0        |1620  |
+|TX-00001646|P2M |Fes       |AUTHORIZED|10.28     |2026-12-08 09:56:50|2026-12-08 09:56:50.928|0       |0        |1621  |
+|TX-00001654|P2M |Kenitra   |INITIATED |83.99     |2026-12-08 09:56:51|2026-12-08 09:56:51.032|0       |0        |1622  |
+|TX-00001635|P2M |Rabat     |COMPLETED |128.86    |2026-12-08 09:56:51|2026-12-08 09:56:51.085|0       |0        |1623  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001677|AUTHORIZED|Casablanca|2026-12-08 09:42:52|2026-12-08 09:56:58.824|846     |
+|TX-00001660|COMPLETED |Casablanca|2026-12-08 09:42:52|2026-12-08 09:56:56.161|844     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |118  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |45   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |298  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|574  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|13   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |94   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |357  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |221  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |127  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |58   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |6    |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|212  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |118  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |213  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Kenitra   |4    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |58   |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=16 lignes=165 max_event_time=2026-12-08T09:56:59.000Z watermark=2026-12-08T09:46:49.000Z lignes_ecartees_par_watermark=1 etat=30
+-------------------------------------------
+Batch: 16
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   58|
+|    Agadir| COMPLETED|   53|
+|    Agadir| INITIATED|   61|
+|    Agadir|  REJECTED|    8|
+|    Agadir|  REVERSED|    2|
+|Casablanca|AUTHORIZED|  255|
+|Casablanca| COMPLETED|  233|
+|Casablanca| INITIATED|  273|
+|Casablanca|  REJECTED|   46|
+|Casablanca|  REVERSED|    3|
+|       Fes|AUTHORIZED|   96|
+|       Fes| COMPLETED|   92|
+|       Fes| INITIATED|   99|
+|       Fes|  REJECTED|    7|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   55|
+|   Kenitra| COMPLETED|   51|
+|   Kenitra| INITIATED|   57|
+|   Kenitra|  REJECTED|    6|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   93|
+| Marrakech| COMPLETED|   86|
+| Marrakech| INITIATED|  102|
+| Marrakech|  REJECTED|   12|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   51|
+|    Meknes| COMPLETED|   45|
+|    Meknes| INITIATED|   57|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   24|
+|     Oujda| COMPLETED|   18|
+|     Oujda| INITIATED|   30|
+|     Oujda|  REJECTED|    9|
+|     Rabat|AUTHORIZED|  154|
+|     Rabat| COMPLETED|  147|
+|     Rabat| INITIATED|  166|
+|     Rabat|  REJECTED|   20|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  128|
+|    Tanger| COMPLETED|  120|
+|    Tanger| INITIATED|  137|
+|    Tanger|  REJECTED|   22|
+|   Tetouan|AUTHORIZED|   27|
+|   Tetouan| COMPLETED|   26|
+|   Tetouan| INITIATED|   27|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001676|P2M |Tanger    |AUTHORIZED|106.83    |2026-12-08 09:57:00|2026-12-08 09:57:00.425|0       |0        |1661  |
+|TX-00001713|P2M |Casablanca|INITIATED |918.66    |2026-12-08 09:57:00|2026-12-08 09:57:00.526|0       |0        |1662  |
+|TX-00001670|P2M |Rabat     |COMPLETED |300.65    |2026-12-08 09:57:00|2026-12-08 09:57:00.528|0       |0        |1663  |
+|TX-00001714|P2M |Fes       |INITIATED |26.16     |2026-12-08 09:57:00|2026-12-08 09:57:00.59 |0       |0        |1664  |
+|TX-00001658|P2M |Oujda     |COMPLETED |144.86    |2026-12-08 09:57:00|2026-12-08 09:57:00.645|0       |0        |1665  |
+|TX-00001679|P2M |Casablanca|COMPLETED |6.52      |2026-12-08 09:57:00|2026-12-08 09:57:00.712|0       |0        |1666  |
+|TX-00001716|P2P |Rabat     |INITIATED |128.0     |2026-12-08 09:57:00|2026-12-08 09:57:00.849|0       |0        |1667  |
+|TX-00001719|P2M |Tanger    |INITIATED |91.2      |2026-12-08 09:57:01|2026-12-08 09:57:01.022|0       |0        |1668  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001696|AUTHORIZED|Tanger    |2026-12-08 09:42:16|2026-12-08 09:57:02.845|886     |
+|TX-00001677|COMPLETED |Casablanca|2026-12-08 09:44:01|2026-12-08 09:57:02.5  |781     |
+|TX-00001684|COMPLETED |Tanger    |2026-12-08 09:46:29|2026-12-08 09:57:03.281|634     |
+|TX-00001672|COMPLETED |Kenitra   |2026-12-08 09:44:43|2026-12-08 09:57:00.784|737     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |129  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tanger    |14   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |33   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Kenitra   |46   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Agadir    |5    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|643  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |321  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |95   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |390  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |240  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |137  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |65   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tetouan   |23   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |230  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |62   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |131  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=17 lignes=216 max_event_time=2026-12-08T09:57:09.000Z watermark=2026-12-08T09:46:59.000Z lignes_ecartees_par_watermark=3 etat=30
+-------------------------------------------
+Batch: 17
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   63|
+|    Agadir| COMPLETED|   60|
+|    Agadir| INITIATED|   63|
+|    Agadir|  REJECTED|    8|
+|    Agadir|  REVERSED|    2|
+|Casablanca|AUTHORIZED|  277|
+|Casablanca| COMPLETED|  246|
+|Casablanca| INITIATED|  299|
+|Casablanca|  REJECTED|   55|
+|Casablanca|  REVERSED|    3|
+|       Fes|AUTHORIZED|  101|
+|       Fes| COMPLETED|   99|
+|       Fes| INITIATED|  104|
+|       Fes|  REJECTED|    7|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   59|
+|   Kenitra| COMPLETED|   55|
+|   Kenitra| INITIATED|   62|
+|   Kenitra|  REJECTED|    6|
+|   Kenitra|  REVERSED|    1|
+| Marrakech|AUTHORIZED|   98|
+| Marrakech| COMPLETED|   90|
+| Marrakech| INITIATED|  110|
+| Marrakech|  REJECTED|   14|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   56|
+|    Meknes| COMPLETED|   49|
+|    Meknes| INITIATED|   60|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   25|
+|     Oujda| COMPLETED|   21|
+|     Oujda| INITIATED|   30|
+|     Oujda|  REJECTED|    9|
+|     Rabat|AUTHORIZED|  164|
+|     Rabat| COMPLETED|  155|
+|     Rabat| INITIATED|  178|
+|     Rabat|  REJECTED|   23|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  137|
+|    Tanger| COMPLETED|  128|
+|    Tanger| INITIATED|  146|
+|    Tanger|  REJECTED|   22|
+|   Tetouan|AUTHORIZED|   30|
+|   Tetouan| COMPLETED|   29|
+|   Tetouan| INITIATED|   29|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001764|P2M |Casablanca|COMPLETED |1787.35   |2026-12-08 09:57:10|2026-12-08 09:57:10.212|0       |0        |1728  |
+|TX-00001747|P2P |Casablanca|REJECTED  |208.97    |2026-12-08 09:57:10|2026-12-08 09:57:10.291|0       |0        |1729  |
+|TX-00001782|P2M |Casablanca|INITIATED |30.14     |2026-12-08 09:57:10|2026-12-08 09:57:10.829|0       |0        |1730  |
+|TX-00001752|P2P |Marrakech |COMPLETED |448.05    |2026-12-08 09:57:11|2026-12-08 09:57:11.18 |0       |0        |1731  |
+|TX-00001750|P2M |Casablanca|COMPLETED |388.49    |2026-12-08 09:57:11|2026-12-08 09:57:11.189|0       |0        |1732  |
+|TX-00001784|P2P |Fes       |INITIATED |504.26    |2026-12-08 09:57:11|2026-12-08 09:57:11.235|0       |0        |1733  |
+|TX-00001755|P2M |Casablanca|AUTHORIZED|159.17    |2026-12-08 09:57:11|2026-12-08 09:57:11.295|0       |0        |1734  |
+|TX-00001772|P2M |Meknes    |AUTHORIZED|78.52     |2026-12-08 09:57:11|2026-12-08 09:57:11.389|0       |0        |1735  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-----------+--------+---------+-------------------+-----------------------+--------+
+|tx_id      |status  |city     |event_time         |kafka_ts               |retard_s|
++-----------+--------+---------+-------------------+-----------------------+--------+
+|TX-00001783|REJECTED|Rabat    |2026-12-08 09:44:00|2026-12-08 09:57:14.348|794     |
+|TX-00001753|REJECTED|Marrakech|2026-12-08 09:46:54|2026-12-08 09:57:13.186|619     |
+|TX-00001753|REJECTED|Marrakech|2026-12-08 09:46:54|2026-12-08 09:57:16.876|622     |
++-----------+--------+---------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |147  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Tetouan   |3    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|696  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |344  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|15   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |96   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |261  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |421  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |146  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |67   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|213  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |248  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Rabat     |118  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Marrakech |4    |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=18 lignes=184 max_event_time=2026-12-08T09:57:19.000Z watermark=2026-12-08T09:47:09.000Z lignes_ecartees_par_watermark=1 etat=30
+-------------------------------------------
+Batch: 18
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   63|
+|    Agadir| COMPLETED|   60|
+|    Agadir| INITIATED|   63|
+|    Agadir|  REJECTED|    8|
+|    Agadir|  REVERSED|    2|
+|Casablanca|AUTHORIZED|  294|
+|Casablanca| COMPLETED|  266|
+|Casablanca| INITIATED|  314|
+|Casablanca|  REJECTED|   58|
+|Casablanca|  REVERSED|    4|
+|       Fes|AUTHORIZED|  107|
+|       Fes| COMPLETED|  103|
+|       Fes| INITIATED|  111|
+|       Fes|  REJECTED|    8|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   65|
+|   Kenitra| COMPLETED|   60|
+|   Kenitra| INITIATED|   67|
+|   Kenitra|  REJECTED|    7|
+|   Kenitra|  REVERSED|    2|
+| Marrakech|AUTHORIZED|  105|
+| Marrakech| COMPLETED|   96|
+| Marrakech| INITIATED|  117|
+| Marrakech|  REJECTED|   17|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   59|
+|    Meknes| COMPLETED|   52|
+|    Meknes| INITIATED|   63|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   25|
+|     Oujda| COMPLETED|   21|
+|     Oujda| INITIATED|   30|
+|     Oujda|  REJECTED|    9|
+|     Rabat|AUTHORIZED|  174|
+|     Rabat| COMPLETED|  165|
+|     Rabat| INITIATED|  188|
+|     Rabat|  REJECTED|   26|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  146|
+|    Tanger| COMPLETED|  134|
+|    Tanger| INITIATED|  154|
+|    Tanger|  REJECTED|   23|
+|   Tetouan|AUTHORIZED|   31|
+|   Tetouan| COMPLETED|   30|
+|   Tetouan| INITIATED|   30|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001834|P2M |Casablanca|INITIATED |82.74     |2026-12-08 09:57:20|2026-12-08 09:57:20.686|0       |0        |1766  |
+|TX-00001822|P2P |Rabat     |AUTHORIZED|526.88    |2026-12-08 09:57:21|2026-12-08 09:57:21.085|0       |0        |1767  |
+|TX-00001832|P2P |Marrakech |AUTHORIZED|637.45    |2026-12-08 09:57:21|2026-12-08 09:57:21.386|0       |0        |1768  |
+|TX-00001818|P2M |Kenitra   |COMPLETED |200.42    |2026-12-08 09:57:21|2026-12-08 09:57:21.766|0       |0        |1769  |
+|TX-00001825|P2M |Fes       |AUTHORIZED|1048.39   |2026-12-08 09:57:21|2026-12-08 09:57:21.955|0       |0        |1770  |
+|TX-00001837|P2M |Casablanca|INITIATED |154.42    |2026-12-08 09:57:22|2026-12-08 09:57:22.068|0       |0        |1771  |
+|TX-00001839|P2M |Oujda     |INITIATED |77.27     |2026-12-08 09:57:22|2026-12-08 09:57:22.23 |0       |0        |1772  |
+|TX-00001822|P2P |Rabat     |REJECTED  |526.88    |2026-12-08 09:57:22|2026-12-08 09:57:22.679|0       |0        |1773  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-----------+----------+----------+-------------------+-----------------------+--------+
+|tx_id      |status    |city      |event_time         |kafka_ts               |retard_s|
++-----------+----------+----------+-------------------+-----------------------+--------+
+|TX-00001833|AUTHORIZED|Marrakech |2026-12-08 09:43:09|2026-12-08 09:57:25.446|856     |
+|TX-00001864|AUTHORIZED|Casablanca|2026-12-08 09:45:29|2026-12-08 09:57:29.814|720     |
++-----------+----------+----------+-------------------+-----------------------+--------+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |154  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|734  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |365  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |97   |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Casablanca|16   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |278  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |443  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |154  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |71   |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Casablanca|214  |
+|2026-12-08 09:45:00|2026-12-08 09:50:00|Fes       |7    |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |266  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Oujda     |65   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |135  |
++-------------------+-------------------+----------+-----+
+
+-------------------------------------------
+Batch: 19
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   64|
+|    Agadir| COMPLETED|   61|
+|    Agadir| INITIATED|   65|
+|    Agadir|  REJECTED|    8|
+|    Agadir|  REVERSED|    2|
+|Casablanca|AUTHORIZED|  306|
+|Casablanca| COMPLETED|  275|
+|Casablanca| INITIATED|  329|
+|Casablanca|  REJECTED|   62|
+|Casablanca|  REVERSED|    4|
+|       Fes|AUTHORIZED|  113|
+|       Fes| COMPLETED|  107|
+|       Fes| INITIATED|  118|
+|       Fes|  REJECTED|   10|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   67|
+|   Kenitra| COMPLETED|   63|
+|   Kenitra| INITIATED|   69|
+|   Kenitra|  REJECTED|    7|
+|   Kenitra|  REVERSED|    2|
+| Marrakech|AUTHORIZED|  111|
+| Marrakech| COMPLETED|  103|
+| Marrakech| INITIATED|  122|
+| Marrakech|  REJECTED|   17|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   62|
+|    Meknes| COMPLETED|   54|
+|    Meknes| INITIATED|   66|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   26|
+|     Oujda| COMPLETED|   21|
+|     Oujda| INITIATED|   31|
+|     Oujda|  REJECTED|   10|
+|     Rabat|AUTHORIZED|  183|
+|     Rabat| COMPLETED|  170|
+|     Rabat| INITIATED|  194|
+|     Rabat|  REJECTED|   28|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  152|
+|    Tanger| COMPLETED|  143|
+|    Tanger| INITIATED|  160|
+|    Tanger|  REJECTED|   23|
+|    Tanger|  REVERSED|    1|
+|   Tetouan|AUTHORIZED|   33|
+|   Tetouan| COMPLETED|   30|
+|   Tetouan| INITIATED|   32|
+|   Tetouan|  REJECTED|    2|
++----------+----------+-----+
+
+[WATERMARK] batch=19 lignes=147 max_event_time=2026-12-08T09:57:29.000Z watermark=2026-12-08T09:47:19.000Z lignes_ecartees_par_watermark=1 etat=30
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-----+------+----+----------+--------+--------+
+|tx_id|status|city|event_time|kafka_ts|retard_s|
++-----+------+----+----------+--------+--------+
++-----+------+----+----------+--------+--------+
+
+-------------------------------------------
+Batch: 21
+-------------------------------------------
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|tx_id      |type|city      |status    |amount_mad|event_time         |kafka_ts               |retard_s|partition|offset|
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+|TX-00001869|P2M |Casablanca|REJECTED  |88.31     |2026-12-08 09:57:30|2026-12-08 09:57:30.163|0       |0        |1816  |
+|TX-00001883|P2M |Casablanca|INITIATED |85.1      |2026-12-08 09:57:30|2026-12-08 09:57:30.21 |0       |0        |1817  |
+|TX-00001863|P2P |Tetouan   |AUTHORIZED|255.57    |2026-12-08 09:57:29|2026-12-08 09:57:30.238|1       |0        |1818  |
+|TX-00001861|P2M |Rabat     |COMPLETED |82.35     |2026-12-08 09:57:30|2026-12-08 09:57:30.352|0       |0        |1819  |
+|TX-00001844|P2M |Kenitra   |COMPLETED |321.12    |2026-12-08 09:57:30|2026-12-08 09:57:30.481|0       |0        |1820  |
+|TX-00001865|P2M |Meknes    |AUTHORIZED|650.69    |2026-12-08 09:57:30|2026-12-08 09:57:30.908|0       |0        |1821  |
+|TX-00001863|P2P |Tetouan   |COMPLETED |255.57    |2026-12-08 09:57:31|2026-12-08 09:57:31.047|0       |0        |1822  |
+|TX-00001891|P2M |Tanger    |INITIATED |608.88    |2026-12-08 09:57:31|2026-12-08 09:57:31.39 |0       |0        |1823  |
++-----------+----+----------+----------+----------+-------------------+-----------------------+--------+---------+------+
+only showing top 8 rows
+
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++-------------------+-------------------+----------+-----+
+|debut              |fin                |city      |count|
++-------------------+-------------------+----------+-----+
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Kenitra   |159  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Meknes    |34   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tanger    |398  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Casablanca|779  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Tanger    |98   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Marrakech |301  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Rabat     |461  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Meknes    |172  |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Tetouan   |76   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Fes       |279  |
+|2026-12-08 09:50:00|2026-12-08 09:55:00|Agadir    |57   |
+|2026-12-08 09:55:00|2026-12-08 10:00:00|Agadir    |144  |
++-------------------+-------------------+----------+-----+
+
+[WATERMARK] batch=20 lignes=173 max_event_time=2026-12-08T09:57:39.000Z watermark=2026-12-08T09:47:29.000Z lignes_ecartees_par_watermark=0 etat=30
+-------------------------------------------
+Batch: 20
+-------------------------------------------
++----------+----------+-----+
+|      city|    status|count|
++----------+----------+-----+
+|    Agadir|AUTHORIZED|   67|
+|    Agadir| COMPLETED|   63|
+|    Agadir| INITIATED|   70|
+|    Agadir|  REJECTED|    9|
+|    Agadir|  REVERSED|    2|
+|Casablanca|AUTHORIZED|  317|
+|Casablanca| COMPLETED|  288|
+|Casablanca| INITIATED|  347|
+|Casablanca|  REJECTED|   65|
+|Casablanca|  REVERSED|    4|
+|       Fes|AUTHORIZED|  116|
+|       Fes| COMPLETED|  113|
+|       Fes| INITIATED|  121|
+|       Fes|  REJECTED|   11|
+|       Fes|  REVERSED|    1|
+|   Kenitra|AUTHORIZED|   68|
+|   Kenitra| COMPLETED|   64|
+|   Kenitra| INITIATED|   72|
+|   Kenitra|  REJECTED|    7|
+|   Kenitra|  REVERSED|    2|
+| Marrakech|AUTHORIZED|  118|
+| Marrakech| COMPLETED|  109|
+| Marrakech| INITIATED|  130|
+| Marrakech|  REJECTED|   19|
+| Marrakech|  REVERSED|    4|
+|    Meknes|AUTHORIZED|   69|
+|    Meknes| COMPLETED|   59|
+|    Meknes| INITIATED|   73|
+|    Meknes|  REJECTED|   12|
+|    Meknes|  REVERSED|    1|
+|     Oujda|AUTHORIZED|   26|
+|     Oujda| COMPLETED|   21|
+|     Oujda| INITIATED|   31|
+|     Oujda|  REJECTED|   10|
+|     Rabat|AUTHORIZED|  188|
+|     Rabat| COMPLETED|  176|
+|     Rabat| INITIATED|  201|
+|     Rabat|  REJECTED|   28|
+|     Rabat|  REVERSED|    2|
+|    Tanger|AUTHORIZED|  162|
+|    Tanger| COMPLETED|  155|
+|    Tanger| INITIATED|  172|
+|    Tanger|  REJECTED|   23|
+|    Tanger|  REVERSED|    1|
+|   Tetouan|AUTHORIZED|   35|
+|   Tetouan| COMPLETED|   31|
+|   Tetouan| INITIATED|   33|
+|   Tetouan|  REJECTED|    3|
++----------+----------+-----+
+
+ERROR:root:Exception while sending command.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/py4j/clientserver.py", line 511, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+RuntimeError: reentrant call inside <_io.BufferedReader name=3>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/py4j/java_gateway.py", line 1038, in send_command
+    response = connection.send_command(command)
+  File "/usr/local/lib/python3.8/dist-packages/py4j/clientserver.py", line 539, in send_command
+    raise Py4JNetworkError(
+py4j.protocol.Py4JNetworkError: Error while sending or receiving
+ERROR:root:Exception while sending command.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/py4j/clientserver.py", line 511, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+  File "/usr/lib/python3.8/socket.py", line 669, in readinto
+    return self._sock.recv_into(b)
+  File "/usr/local/lib/python3.8/dist-packages/pyspark/context.py", line 381, in signal_handler
+    self.cancelAllJobs()
+  File "/usr/local/lib/python3.8/dist-packages/pyspark/context.py", line 2446, in cancelAllJobs
+    self._jsc.sc().cancelAllJobs()
+  File "/usr/local/lib/python3.8/dist-packages/py4j/java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+  File "/usr/local/lib/python3.8/dist-packages/pyspark/errors/exceptions/captured.py", line 179, in deco
+    return f(*a, **kw)
+  File "/usr/local/lib/python3.8/dist-packages/py4j/protocol.py", line 334, in get_return_value
+    raise Py4JError(
+py4j.protocol.Py4JError: An error occurred while calling o50.sc
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/py4j/java_gateway.py", line 1038, in send_command
+    response = connection.send_command(command)
+  File "/usr/local/lib/python3.8/dist-packages/py4j/clientserver.py", line 539, in send_command
+    raise Py4JNetworkError(
+py4j.protocol.Py4JNetworkError: Error while sending or receiving

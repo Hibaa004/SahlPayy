@@ -1,0 +1,34 @@
+$ mc ls --recursive local/lake/gold/graph_analysis/
+[2026-12-08 11:18:48 UTC]     0B STANDARD anomalies/_SUCCESS
+[2026-12-08 11:18:46 UTC] 3.0KiB STANDARD anomalies/anomaly_type=collector/part-00014-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.8KiB STANDARD anomalies/anomaly_type=cycle/part-00033-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.8KiB STANDARD anomalies/anomaly_type=cycle/part-00036-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.8KiB STANDARD anomalies/anomaly_type=cycle/part-00038-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.8KiB STANDARD anomalies/anomaly_type=cycle/part-00039-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.6KiB STANDARD anomalies/anomaly_type=isolated_component/part-00040-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.7KiB STANDARD anomalies/anomaly_type=isolated_component/part-00042-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.7KiB STANDARD anomalies/anomaly_type=isolated_component/part-00043-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:47 UTC] 2.8KiB STANDARD anomalies/anomaly_type=isolated_component/part-00045-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:48 UTC] 2.6KiB STANDARD anomalies/anomaly_type=isolated_component/part-00046-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:18:46 UTC] 2.7KiB STANDARD anomalies/anomaly_type=shared_device/part-00004-26221f3e-07a7-4aef-a155-157af0aae8f1.c000.snappy.parquet
+[2026-12-08 11:19:11 UTC]     0B STANDARD dashboard_metrics/_SUCCESS
+[2026-12-08 11:19:11 UTC] 1.3KiB STANDARD dashboard_metrics/part-00000-62cba077-b607-4b94-8ad0-87f8652f7d7a-c000.snappy.parquet
+[2026-12-08 11:19:11 UTC] 1.3KiB STANDARD dashboard_metrics/part-00001-62cba077-b607-4b94-8ad0-87f8652f7d7a-c000.snappy.parquet
+[2026-12-08 11:23:29 UTC]     0B STANDARD degree_comparison/_SUCCESS
+[2026-12-08 11:23:29 UTC]  14KiB STANDARD degree_comparison/part-00000-5fd86d42-f238-4ec0-afd8-2c8b7f23cc72-c000.snappy.parquet
+[2026-12-08 11:23:29 UTC]  14KiB STANDARD degree_comparison/part-00001-5fd86d42-f238-4ec0-afd8-2c8b7f23cc72-c000.snappy.parquet
+
+$ mc ls local/lake/gold/graph/
+[2026-12-08 11:24:25 UTC]     0B edges/
+[2026-12-08 11:24:25 UTC]     0B graphx_metrics/
+[2026-12-08 11:24:25 UTC]     0B graphx_timings/
+[2026-12-08 11:24:25 UTC]     0B vertex_ids/
+[2026-12-08 11:24:25 UTC]     0B vertices/
+
+$ mc du --depth 2 local/lake/gold/graph/
+688KiB	25 objects	lake/gold/graph/edges
+25KiB	3 objects	lake/gold/graph/graphx_metrics
+1.5KiB	3 objects	lake/gold/graph/graphx_timings
+27KiB	3 objects	lake/gold/graph/vertex_ids
+34KiB	9 objects	lake/gold/graph/vertices
+775KiB	43 objects	lake/gold/graph
